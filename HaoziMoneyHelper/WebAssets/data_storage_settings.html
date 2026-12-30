@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>浩子搞钱助手 · 数据与存储</title>
+<style>
+:root{
+  --bg: oklch(0.16 0.014 245);
+  --surface: oklch(0.21 0.016 245);
+  --surface-elev: oklch(0.25 0.018 245);
+  --border: oklch(0.32 0.018 245 / 0.55);
+  --text: oklch(0.95 0.008 245);
+  --muted: oklch(0.72 0.015 245);
+  --accent: oklch(0.72 0.14 175);
+  --accent-ink: oklch(0.16 0.03 175);
+  --protect: oklch(0.68 0.13 175);
+  --essential: oklch(0.68 0.10 235);
+  --reclaim: oklch(0.78 0.13 78);
+  --warn-bg: oklch(0.28 0.06 75 / 0.55);
+  --warn-ink: oklch(0.88 0.10 80);
+}
+html.theme-light{
+  --bg: #F5F3F1;
+  --surface: #FFFFFF;
+  --surface-elev: #EFECE8;
+  --border: rgba(24,24,27,0.12);
+  --text: #18181B;
+  --muted: #52525B;
+  --accent: #B8862D;
+  --accent-ink: #FFFFFF;
+  --protect: #0F9D76;
+  --essential: #2563EB;
+  --reclaim: #D97706;
+  --warn-bg: rgba(217,119,6,0.10);
+  --warn-ink: #92400E;
+}
+html.theme-light .hero{background:linear-gradient(145deg,#FFFFFF,#F7F4EF);border-color:rgba(184,134,45,0.28)}
+html.theme-light .bar{background:rgba(24,24,27,0.08)}
+html.theme-light .pill{background:rgba(184,134,45,0.12);color:#9A6E1F;border-color:rgba(184,134,45,0.32)}
+@media (prefers-color-scheme: light){
+  html:not(.theme-dark){
+    --bg: #F5F3F1; --surface: #FFFFFF; --surface-elev: #EFECE8;
+    --border: rgba(24,24,27,0.12); --text: #18181B; --muted: #52525B;
+    --accent: #B8862D; --accent-ink: #FFFFFF;
+    --warn-bg: rgba(217,119,6,0.10); --warn-ink: #92400E;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(100%,760px);margin:auto;padding:24px 16px 48px}
+.row,nav,header,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{font-size:12px;letter-spacing:.8px;color:var(--muted)}
+h1{font-size:28px;letter-spacing:-.5px;margin:14px 0}
+h2{font-size:17px;margin:0}
+small,.muted{font-size:13px;color:var(--muted)}
+section,details{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;margin:14px 0}
+.hero{background:linear-gradient(145deg,oklch(0.23 0.025 235),oklch(0.19 0.02 250));border-color:oklch(0.38 0.03 230 / 0.5)}
+.hero b{font-size:34px;letter-spacing:-1px;font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;animation:hzBreath 3.2s ease-in-out infinite}
+@keyframes hzBreath{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.pill{display:inline-flex;align-items:center;background:oklch(0.28 0.03 175 / .45);color:var(--accent);border:1px solid oklch(0.55 0.08 175 / .35);border-radius:999px;padding:3px 10px;font-size:12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);border-radius:12px;color:var(--text);background:var(--surface-elev);padding:11px 16px;font-weight:560}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.buttons{margin-top:20px}.buttons>*{flex:1}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid oklch(0.65 0.11 80 / .35);padding:12px 15px;border-radius:14px;font-size:14px;margin:12px 0}
+.bar{height:10px;background:oklch(0.28 0.015 245);border-radius:8px;overflow:hidden;display:flex;margin:14px 0 10px}
+.bar i{display:block;height:100%}
+.line{border-top:1px solid var(--border);padding:12px 0;margin-top:10px}
+details summary{cursor:pointer;font-weight:620}
+#advanced button{text-align:left;width:100%;margin-top:9px}
+progress{width:100%;accent-color:var(--accent)}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:22px;max-width:min(440px,92%)}
+dialog::backdrop{background:oklch(0.08 0.01 245 / .72)}
+label{display:block;padding:8px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <nav><b>HAOZI · 设置</b><span id="specPill" class="pill"><span class="dot"></span>v32.6.0-ssot · 4f0c98f7</span></nav>
+  <header><h1>数据与存储</h1><small id="boundaryTag">仅操作本机</small></header>
+
+  <section class="hero">
+    <div class="row"><small id="cutoffLabel">全市场 A 股数据池</small><small id="sourceLabel">本机 32 分片 / IDB</small></div>
+    <div><b id="covCount">4,843</b> <span class="muted">/ <span id="covTotal">4,843</span> 只</span></div>
+    <small id="valveNote">动态分位门槛已就绪（≥ 2,000 只）；基准与持仓已核对</small>
+    <div class="buttons">
+      <button data-job id="btnUpdate" class="primary">更新数据</button>
+      <button data-job id="btnRelease">释放空间</button>
+    </div>
+  </section>
+
+  <div class="warn row" id="warnBanner" hidden>
+    <span id="warnText">检测到历史分片缺口<br><small>完整榜单暂沿用上次已核验快照</small></span>
+    <button data-job id="btnFix">修复缺口</button>
+  </div>
+
+  <section id="jobPanel" aria-live="polite" hidden>
+    <div class="row"><h2 id="jobTitle">执行中</h2><button id="btnCancel">取消任务</button></div>
+    <progress id="jobProgress" value="0" max="100"></progress>
+    <small id="jobStage">正在核对本机版本与保护范围</small>
+  </section>
+  <div id="statusNote" class="muted" aria-live="polite"></div>
+
+  <section>
+    <div class="row"><h2>本机占用</h2><strong id="totalMB">-- MB</strong></div>
+    <div class="bar">
+      <i id="barProt" style="background:var(--protect);width:50%"></i>
+      <i id="barEss" style="background:var(--essential);width:20%"></i>
+      <i id="barRec" style="background:var(--reclaim);width:30%"></i>
+    </div>
+    <p class="muted" id="segDetail">保护数据 -- MB · 必要行情 -- MB</p>
+    <div class="line row"><b>可按需重取</b><span id="reclaimMB">-- MB</span></div>
+    <small>自选、账户、交易日志、配置、基准与冻结回测所需数据始终保留。</small>
+  </section>
+
+  <details id="advanced">
+    <summary>更多维护</summary>
+    <p class="muted">默认按需更新。仅在数据异常时考虑影子副本重建。</p>
+    <button data-job id="btnSync">同步设备 · 从已配对电脑按域补齐</button>
+    <button data-job id="btnPack">离线行情包 · 仅行情导入 / 导出（不含账户）</button>
+    <button id="btnDiag">查看脱敏诊断记录</button>
+    <button data-job id="btnRebuild">高级维护 · 影子副本重新建立基础包</button>
+    <p class="muted" style="margin-top:12px">个人历史、持仓与账本的删除与恢复独立放在「账户与备份」。本页不提供删除账户的入口。</p>
+  </details>
+</main>
+
+<dialog id="modal">
+  <h2 id="mTitle"></h2>
+  <div id="mBody" style="margin:12px 0"></div>
+  <div class="buttons"><button id="mClose">返回</button><button id="mConfirm" class="primary">确认</button></div>
+</dialog>
+
+<input type="file" id="packImportFile" accept="application/json,.json" hidden>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const mb = (b) => (Number(b || 0) / 1048576).toFixed(1) + " MB";
+  let state = null;
+  let pollTimer = null;
+  let activeJobId = null;
+
+  try{
+    const _pe = (window.parent && window.parent !== window && window.parent.document) ? window.parent.document.documentElement : null;
+    const _isLight = (_pe && (_pe.classList.contains("theme-light") || _pe.getAttribute("data-theme") === "light"))
+      || (String(localStorage.getItem("theme") || localStorage.getItem("hz_theme") || "").toLowerCase() === "light");
+    document.documentElement.classList.toggle("theme-light", Boolean(_isLight));
+    document.documentElement.classList.toggle("theme-dark", !_isLight);
+  }catch(_){}
+
+  const _apiFetch = (window.parent && window.parent !== window && typeof window.parent.fetch === "function")
+    ? window.parent.fetch.bind(window.parent)
+    : window.fetch.bind(window);
+
+  async function api(path, method="GET", body=null){
+    if (window.parent && window.parent !== window && typeof window.parent.__haoziApi === "function") {
+      return await window.parent.__haoziApi(path, body ? { method, body: JSON.stringify(body) } : { method });
+    }
+    const r = await _apiFetch(path, {
+      method,
+      headers: body ? {"Content-Type":"application/json"} : {},
+      body: body ? JSON.stringify(body) : null,
+    });
+    return await r.json();
+  }
+
+  function setBusy(busy, title, pct, stage){
+    const jp = $("jobPanel");
+    if (jp) jp.hidden = !busy;
+    if (busy) {
+      if ($("jobTitle")) $("jobTitle").textContent = title || "执行中";
+      if ($("jobProgress")) $("jobProgress").value = Math.max(5, Math.min(100, Number(pct || 15)));
+      if ($("jobStage")) $("jobStage").textContent = stage || "正在处理…";
+    }
+    document.querySelectorAll("button[data-job]").forEach((b) => { b.disabled = Boolean(busy); });
+  }
+
+  function startPoll(){
+    if (pollTimer) return;
+    pollTimer = setInterval(() => { refresh(); }, 2000);
+  }
+  function stopPoll(){
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  }
+
+  async function refresh(){
+    try{
+      state = await api("/api/data/status");
+      if(!state || !state.ok) {
+        $("statusNote").textContent = "读取本机存储状态失败：" + ((state && state.error) || "请确认服务正在运行");
+        return;
+      }
+      const cov = state.universeCoverage || {covered:0,total:4843};
+      $("covCount").textContent = Number(cov.covered || 0).toLocaleString();
+      $("covTotal").textContent = Number(cov.total || 4843).toLocaleString();
+      const depthTxt = state.avgBars ? (" · 均深 " + state.avgBars + "/" + (state.rollingBarsCap || 920) + " 根") : "";
+      $("sourceLabel").textContent = (state.deviceInstance === "ios-local" ? "本机 IDB" : "本机 SQLite") + depthTxt;
+      $("specPill").innerHTML = '<span class="dot"></span>' + (state.strategySpecVersion || "v32.6.0-ssot") + ' · ' + String(state.strategySpecHash||"").slice(0,8);
+      $("valveNote").textContent = state.dynamicThresholdFallbackActive
+        ? "当前覆盖低于 2,000 只，已自动回落 1.50 亿固定成交额门槛"
+        : ("动态分位门槛已就绪（≥ 2,000 只）" + (state.lastKlineDate ? (" · 最新 K 线 " + state.lastKlineDate) : ""));
+      const prot = Number(state.protectedBytes||0), rec = Number(state.reclaimableBytes||0), tot = Math.max(1, prot + rec);
+      $("totalMB").textContent = mb(prot + rec);
+      $("reclaimMB").textContent = mb(rec);
+      $("segDetail").textContent = "保护数据 " + mb(prot) + " · 可按需重取 " + mb(rec) + (state.availableBytes ? (" · 本机可用 " + mb(state.availableBytes)) : "");
+      $("barProt").style.width = (prot * 0.65 * 100 / tot) + "%";
+      $("barEss").style.width = (prot * 0.35 * 100 / tot) + "%";
+      $("barRec").style.width = (rec * 100 / tot) + "%";
+
+      const hasIssues = Array.isArray(state.issues) && state.issues.length > 0;
+      $("warnBanner").hidden = !hasIssues;
+      if (hasIssues) {
+        $("warnText").innerHTML = state.issues[0].message + '<br><small>点击右侧「修复缺口」可自动补齐基准、自选与真龙头快照</small>';
+      }
+
+      if (state.currentJob && state.currentJob.status === "running") {
+        activeJobId = state.currentJob.jobId;
+        setBusy(true, "后台任务执行中", state.currentJob.progress || 25, state.currentJob.stage || "正在处理…");
+        startPoll();
+      } else {
+        activeJobId = null;
+        setBusy(false);
+        stopPoll();
+      }
+      $("btnRelease").disabled = rec <= 0 || Boolean(activeJobId);
+    }catch(e){
+      $("statusNote").textContent = "连接本机服务失败，请稍后重试。";
+    }
+  }
+
+  function openModal(title, html, btnText, onOk){
+    $("mTitle").textContent = title;
+    $("mBody").innerHTML = html;
+    $("mConfirm").hidden = !btnText;
+    $("mConfirm").textContent = btnText || "";
+    $("mConfirm").onclick = async () => { $("modal").close(); if(onOk) await onOk(); };
+    $("modal").showModal();
+  }
+  $("mClose").onclick = () => $("modal").close();
+
+  async function runJob(command, title, domainIds){
+    if(!state) await refresh();
+    if(!state) return;
+    setBusy(true, title, 20, "正在核对版本并执行…");
+    try{
+      const res = await api("/api/data/jobs", "POST", {
+        command,
+        domainIds: domainIds || ["bars", "features"],
+        deviceInstance: state.deviceInstance,
+        idempotencyKey: command + "_" + Date.now(),
+        expectedRevision: state.activeRevision,
+      });
+      if (res && res.ok) {
+        activeJobId = res.jobId || null;
+        $("statusNote").textContent = res.message || res.stage || "操作已提交。";
+        if (res.status === "running") startPoll();
+      } else {
+        $("statusNote").textContent = "操作未完成：" + ((res && res.error) || "未知错误");
+      }
+    }catch(e){
+      $("statusNote").textContent = "请求失败：" + (e && e.message || e);
+    }finally{
+      await refresh();
+    }
+  }
+
+  $("btnUpdate").onclick = () => runJob("update", "正在增量更新数据", ["bars", "features"]);
+  $("btnFix").onclick = () => runJob("repair", "正在修复数据缺口", ["bars", "leaders"]);
+
+  $("btnRelease").onclick = async () => {
+    if(!state) await refresh();
+    if(!state) return;
+    const prev = await api("/api/data/reclaim-preview", "POST", {
+      deviceInstance: state.deviceInstance,
+      domainIds: ["features", "radar", "bars", "leaders"],
+      expectedRevision: state.activeRevision,
+    });
+    if(!prev || !prev.ok){ $("statusNote").textContent = "预览失败：" + ((prev && prev.error) || ""); return; }
+    openModal(
+      "释放空间",
+      "<p>仅操作本机。以下为实测可按需重取空间（预计 <b>" + mb(prev.bytesEstimated) + "</b>）：</p><small>保护数据（自选/账户/交易日志/基准）不在清理范围内。再次访问时按需高速重取。</small>",
+      "确认释放",
+      async () => {
+        setBusy(true, "正在释放可重取缓存", 40, "正在安全清理…");
+        const res = await api("/api/data/jobs", "POST", {
+          command: "reclaim",
+          domainIds: prev.eligible,
+          selection: prev.eligible,
+          previewId: prev.previewId,
+          protectionRevision: prev.protectionRevision,
+          deviceInstance: state.deviceInstance,
+          idempotencyKey: "rec_" + Date.now(),
+          expectedRevision: state.activeRevision,
+        });
+        $("statusNote").textContent = (res && res.ok)
+          ? ("已释放 " + mb(res.bytesActual) + "，保护数据未变更。")
+          : ("释放未完成：" + ((res && res.error) || ""));
+        await refresh();
+      }
+    );
+  };
+
+  $("btnCancel").onclick = async () => {
+    const jid = activeJobId || "job_predownload_live";
+    await api("/api/data/jobs/" + encodeURIComponent(jid) + "/cancel", "POST", { deviceInstance: state ? state.deviceInstance : "" }).catch(() => {});
+    stopPoll();
+    activeJobId = null;
+    setBusy(false);
+    $("statusNote").textContent = "已发出任务取消指令。";
+    await refresh();
+  };
+
+  $("btnSync").onclick = async () => {
+    if (window.parent && window.parent !== window && window.parent.HaoziLanAutoSync && typeof window.parent.HaoziLanAutoSync.syncAllNow === "function") {
+      setBusy(true, "正在局域网同步设备", 30, "正在与电脑端按域对齐…");
+      try {
+        const sr = await window.parent.HaoziLanAutoSync.syncAllNow({ forceScan: false });
+        $("statusNote").textContent = (sr && sr.ok) ? "局域网按域同步已完成。" : ((sr && sr.error) || "未连上电脑端，请确认同一 Wi-Fi");
+      } finally {
+        await refresh();
+      }
+      return;
+    }
+    await runJob("sync", "正在准备本机局域网同步包", ["leaders", "bars"]);
+  };
+
+  $("btnPack").onclick = () => {
+    openModal(
+      "离线行情包（仅行情 · 不含账户）",
+      '<p>可将本机行情缓存导出为 JSON 离线包，或从其他设备导入。</p>' +
+      '<div class="buttons" style="margin-top:12px">' +
+      '<button type="button" id="mPackExp" class="primary">导出离线行情包</button>' +
+      '<button type="button" id="mPackImp">导入离线行情包</button>' +
+      '</div>',
+      "",
+      null
+    );
+    setTimeout(() => {
+      const expBtn = document.getElementById("mPackExp");
+      const impBtn = document.getElementById("mPackImp");
+      if (expBtn) expBtn.onclick = async () => {
+        $("modal").close();
+        setBusy(true, "正在导出离线行情包", 35, "正在打包行情 K 线…");
+        try {
+          const pack = await api("/api/pool_cache/bundle?include_klines=1");
+          if (!pack || !pack.ok) { $("statusNote").textContent = "导出失败：" + ((pack && pack.error) || "无可用行情包"); return; }
+          const blob = new Blob([JSON.stringify(pack)], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "haozi_market_pack_" + new Date().toISOString().slice(0, 10) + ".json";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+          $("statusNote").textContent = "离线行情包已导出（不含任何个人账户与持仓信息）。";
+        } finally {
+          setBusy(false);
+        }
+      };
+      if (impBtn) impBtn.onclick = () => {
+        $("modal").close();
+        const inp = $("packImportFile");
+        if (inp) { inp.value = ""; inp.click(); }
+      };
+    }, 0);
+  };
+
+  $("packImportFile").onchange = async (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    setBusy(true, "正在导入离线行情包", 45, "正在校验并写入本地缓存…");
+    try {
+      const raw = await f.text();
+      const parsed = JSON.parse(raw);
+      const res = await api("/api/pool_cache/import", "POST", parsed);
+      $("statusNote").textContent = (res && res.ok)
+        ? ("导入完成：股票 " + (res.imported_stocks || 0) + " 只，K 线 " + (res.imported_klines || 0) + " 条。")
+        : ("导入失败：" + ((res && res.error) || "格式不兼容"));
+    } catch (e) {
+      $("statusNote").textContent = "导入失败：文件解析错误";
+    } finally {
+      await refresh();
+    }
+  };
+
+  $("btnDiag").onclick = async () => {
+    await refresh();
+    const diag = {
+      device: state ? state.deviceInstance : "unknown",
+      strategySpec: state ? (state.strategySpecVersion + " / " + state.strategySpecHash) : "",
+      universeCoverage: state ? state.universeCoverage : null,
+      avgBars: state ? state.avgBars : 0,
+      rollingBarsCap: state ? state.rollingBarsCap : 920,
+      lastKlineDate: state ? state.lastKlineDate : "",
+      protectedMB: state ? mb(state.protectedBytes) : "--",
+      reclaimableMB: state ? mb(state.reclaimableBytes) : "--",
+      availableMB: state ? mb(state.availableBytes) : "--",
+      issues: state ? (state.issues || []) : [],
+      verifiedAt: new Date().toISOString(),
+    };
+    const jsonTxt = JSON.stringify(diag, null, 2);
+    openModal(
+      "脱敏诊断记录（不含账户与敏感信息）",
+      '<pre style="max-height:260px;overflow:auto;font-size:12px;background:rgba(0,0,0,.18);padding:10px;border-radius:10px;white-space:pre-wrap;word-break:break-all">' + jsonTxt.replace(/</g, "&lt;") + '</pre>',
+      "复制诊断摘要",
+      async () => {
+        try { await navigator.clipboard.writeText(jsonTxt); $("statusNote").textContent = "脱敏诊断记录已复制到剪贴板。"; } catch (_) {}
+      }
+    );
+  };
+
+  $("btnRebuild").onclick = () => {
+    openModal(
+      "重新建立全市场基础包",
+      "<p>将清空旧行情缓存并重新拉取全市场 A 股基础池与 3 年滚动 K 线（自选、持仓、交易日志不受影响）。</p>",
+      "确认重建",
+      () => runJob("rebuild", "正在重建全市场基础包", ["bars", "features", "leaders"])
+    );
+  };
+
+  refresh();
+})();
+</script>
+</body>
+</html>

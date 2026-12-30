@@ -1,0 +1,1202 @@
+[
+  [
+    "key",
+    [
+      {
+        "domain": "bars",
+        "subject": "CN.XSHG.600000",
+        "partition": "公共",
+        "purpose": "display",
+        "scope": "CN",
+        "asOf": "-",
+        "window": "-",
+        "adjustment": "-",
+        "sourcePolicy": "-",
+        "variant": "-",
+        "schema": "1",
+        "revision": "r3"
+      }
+    ],
+    "[\"bars\",\"CN.XSHG.600000\",\"公共\",\"display\",\"CN\",\"-\",\"-\",\"-\",\"-\",\"-\",\"1\",\"r3\"]"
+  ],
+  [
+    "key",
+    [
+      {
+        "domain": "?",
+        "subject": "CN.XSHG.600000",
+        "partition": "公共",
+        "purpose": "display",
+        "scope": "CN",
+        "asOf": "-",
+        "window": "-",
+        "adjustment": "-",
+        "sourcePolicy": "-",
+        "variant": "-",
+        "schema": "1",
+        "revision": "r3"
+      }
+    ],
+    "error"
+  ],
+  [
+    "key",
+    [
+      {
+        "domain": "bars",
+        "subject": "   ",
+        "partition": "公共",
+        "purpose": "display",
+        "scope": "CN",
+        "asOf": "-",
+        "window": "-",
+        "adjustment": "-",
+        "sourcePolicy": "-",
+        "variant": "-",
+        "schema": "1",
+        "revision": "r3"
+      }
+    ],
+    "error"
+  ],
+  [
+    "canEvict",
+    [
+      "quote",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "minute",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "spark",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "stream",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "bars",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "benchmark",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "universe",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "directory",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "industry",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "fx",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "nav",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "global",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "crypto",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "profile",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "news",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "flow",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "features",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "leaders",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "radar",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "u1",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "replay",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "evidence",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "watch",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "account",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "journal",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "alerts",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "prefs",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "secret",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "sync",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "backup",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "projection",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    true
+  ],
+  [
+    "canEvict",
+    [
+      "health",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "notify",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "?",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "bars",
+      {
+        "watch": true,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "bars",
+      {
+        "watch": false,
+        "holding": true,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "bars",
+      {
+        "watch": false,
+        "holding": false,
+        "order": true,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "bars",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": true,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "bars",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": true,
+        "uncommitted": false,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "bars",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": true,
+        "unknownOwner": false
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "bars",
+      {
+        "watch": false,
+        "holding": false,
+        "order": false,
+        "pinned": false,
+        "frozenInput": false,
+        "uncommitted": false,
+        "unknownOwner": true
+      }
+    ],
+    false
+  ],
+  [
+    "canEvict",
+    [
+      "bars",
+      {}
+    ],
+    false
+  ],
+  [
+    "validate",
+    [
+      "refresh_sec",
+      true
+    ],
+    "error"
+  ],
+  [
+    "validate",
+    [
+      "refresh_sec",
+      5
+    ],
+    "error"
+  ],
+  [
+    "validate",
+    [
+      "refresh_sec",
+      15
+    ],
+    15
+  ],
+  [
+    "validate",
+    [
+      "refresh_sec",
+      30
+    ],
+    30
+  ],
+  [
+    "validate",
+    [
+      "refresh_sec",
+      600
+    ],
+    600
+  ],
+  [
+    "validate",
+    [
+      "refresh_sec",
+      900
+    ],
+    "error"
+  ],
+  [
+    "validate",
+    [
+      "refresh_sec",
+      3600
+    ],
+    "error"
+  ],
+  [
+    "validate",
+    [
+      "monitor_interval",
+      true
+    ],
+    "error"
+  ],
+  [
+    "validate",
+    [
+      "monitor_interval",
+      5
+    ],
+    "error"
+  ],
+  [
+    "validate",
+    [
+      "monitor_interval",
+      15
+    ],
+    15
+  ],
+  [
+    "validate",
+    [
+      "monitor_interval",
+      30
+    ],
+    30
+  ],
+  [
+    "validate",
+    [
+      "monitor_interval",
+      600
+    ],
+    600
+  ],
+  [
+    "validate",
+    [
+      "monitor_interval",
+      900
+    ],
+    "error"
+  ],
+  [
+    "validate",
+    [
+      "monitor_interval",
+      3600
+    ],
+    "error"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": false,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": false,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": false,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": false,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": false,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": false,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": false,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": false,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": false,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "readyForRecheck"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      8,
+      3,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      1,
+      "r3",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r4",
+      "4f0c98f754652026"
+    ],
+    "denied"
+  ],
+  [
+    "allowed",
+    [
+      {
+        "fresh": true,
+        "sourceAllowed": true,
+        "closedBarWhenRequired": true,
+        "fullCoverage": true,
+        "matchedRevision": true,
+        "matchedStrategySpec": true,
+        "trustedClock": true,
+        "notEstimated": true,
+        "policyValid": true,
+        "revision": "r3",
+        "strategySpecHash": "4f0c98f754652026",
+        "observedAt": 1,
+        "availableAt": 2,
+        "validUntil": 8
+      },
+      5,
+      3,
+      "r3",
+      "deadbeef00000000"
+    ],
+    "denied"
+  ]
+]

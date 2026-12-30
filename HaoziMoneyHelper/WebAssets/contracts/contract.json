@@ -1,0 +1,139 @@
+{
+  "revision": 2,
+  "strategySpecVersion": "v32.6.0-ssot",
+  "strategySpecHash": "4f0c98f754652026",
+  "localOperations": [
+    "inspect",
+    "update",
+    "previewReclaim",
+    "reclaim",
+    "repair",
+    "rebuild",
+    "cancel",
+    "job"
+  ],
+  "protected": [
+    "pinned",
+    "protected",
+    "bounded",
+    "transient",
+    "hot"
+  ],
+  "reclaimable": [
+    "cold",
+    "volatile"
+  ],
+  "requestKey": [
+    "domain",
+    "subject",
+    "partition",
+    "purpose",
+    "scope",
+    "asOf",
+    "window",
+    "adjustment",
+    "sourcePolicy",
+    "variant",
+    "schema",
+    "revision"
+  ],
+  "revisionIncludes": [
+    "calendar",
+    "universe",
+    "factors",
+    "engine",
+    "strategySpecHash",
+    "configFingerprint",
+    "accountRevision",
+    "dataManifest"
+  ],
+  "resultFields": [
+    "key",
+    "source",
+    "observedAt",
+    "availableAt",
+    "receivedAt",
+    "validUntil",
+    "coverage",
+    "quality",
+    "manifest",
+    "revision",
+    "reason",
+    "use"
+  ],
+  "purposes": [
+    "display",
+    "analysis",
+    "frozenReplay",
+    "executionCheck"
+  ],
+  "maintenanceStatus": [
+    "planned",
+    "running",
+    "verifying",
+    "committed",
+    "failed",
+    "cancelled",
+    "partial"
+  ],
+  "defaultVisibility": "deny",
+  "refreshPolicy": {
+    "refresh_sec": {
+      "min": 15,
+      "max": 600,
+      "newInstall": 30
+    },
+    "monitor_interval": {
+      "min": 15,
+      "max": 600,
+      "newInstall": 180
+    }
+  },
+  "universeSafetyValve": {
+    "minUniverseForDynamicPct": 2000,
+    "fallbackMinTurnoverYuan": 150000000
+  },
+  "protectedIf": [
+    "watch",
+    "holding",
+    "order",
+    "pinned",
+    "frozenInput",
+    "uncommitted",
+    "unknownOwner"
+  ],
+  "sourceClasses": [
+    "publicMarket",
+    "authenticatedMarket",
+    "privateLAN",
+    "push",
+    "localAPI",
+    "bundled",
+    "userImport"
+  ],
+  "responseStates": [
+    "fresh",
+    "stale",
+    "partial",
+    "blocked",
+    "missing",
+    "unverified"
+  ],
+  "useValues": [
+    "viewOnly",
+    "research",
+    "readyForRecheck",
+    "denied"
+  ],
+  "decisionRequires": [
+    "fresh",
+    "sourceAllowed",
+    "closedBarWhenRequired",
+    "fullCoverage",
+    "matchedRevision",
+    "matchedStrategySpec",
+    "trustedClock",
+    "notEstimated",
+    "policyValid"
+  ]
+}

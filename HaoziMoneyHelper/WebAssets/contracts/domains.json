@@ -1,0 +1,332 @@
+[
+  {
+    "domain": "quote",
+    "对象": "实时行情与盘口",
+    "归属": "market",
+    "隔离与主键补充": "market+instrument+session+fields",
+    "刷新与失效": "活跃前台按需合批，快照建议3秒，跨阶段重验",
+    "降级": "旧价只展示，缺关键字段禁执行",
+    "驻留": "hot",
+    "主入口样例": "quotes:5561 / ios_engine:5053"
+  },
+  {
+    "domain": "minute",
+    "对象": "分时与均价",
+    "归属": "market",
+    "隔离与主键补充": "instrument+tradeDay+resolution+volumeUnit",
+    "刷新与失效": "盘中按尾点增量，换日封存",
+    "降级": "缺口断线，均价不臆测",
+    "驻留": "cold",
+    "主入口样例": "quotes:5719 / ios_engine:4069"
+  },
+  {
+    "domain": "spark",
+    "对象": "自选缩略线",
+    "归属": "derived",
+    "隔离与主键补充": "minuteRev+points+layout",
+    "刷新与失效": "跟分时尾点，按需抽稀",
+    "降级": "缺点显示缺口",
+    "驻留": "volatile",
+    "主入口样例": "quotes:6511 / ios_engine:sparkCache"
+  },
+  {
+    "domain": "stream",
+    "对象": "行情流订阅",
+    "归属": "stream",
+    "隔离与主键补充": "vendor+instrument+session+channel",
+    "刷新与失效": "引用计数，零订阅释放，断线补序号",
+    "降级": "退至合批轮询，互斥",
+    "驻留": "transient",
+    "主入口样例": "util:1605 / app.js:EventSource"
+  },
+  {
+    "domain": "bars",
+    "对象": "日线历史",
+    "归属": "market",
+    "隔离与主键补充": "instrument+interval+priceBasis+factorRev+segment",
+    "刷新与失效": "按交易日缺口加4根重叠，差异回拉，至少校验完整窗口",
+    "降级": "旧版可研究，未结算禁止正式信号",
+    "驻留": "cold",
+    "主入口样例": "v6_portfolio:17364 / ios_engine:4234"
+  },
+  {
+    "domain": "benchmark",
+    "对象": "基准指数与日历",
+    "归属": "market",
+    "隔离与主键补充": "venue+instrument+calendarRev+day",
+    "刷新与失效": "日期、缺口、收盘状态共同校验",
+    "降级": "关键指数缺失则显示未就绪",
+    "驻留": "pinned",
+    "主入口样例": "v6_portfolio:14705 / ios_modules:10560"
+  },
+  {
+    "domain": "universe",
+    "对象": "股票池与上市资格",
+    "归属": "market",
+    "隔离与主键补充": "market+asOf+eligibilityRev",
+    "刷新与失效": "增量变更+定时全量对账",
+    "降级": "保留上个可信集合和日期",
+    "驻留": "pinned",
+    "主入口样例": "v6_portfolio:13750 / ios_engine:2997"
+  },
+  {
+    "domain": "directory",
+    "对象": "代码搜索与名称",
+    "归属": "market",
+    "隔离与主键补充": "market+asset+locale+dictRev",
+    "刷新与失效": "按清单差异，交易日外低优先更新",
+    "降级": "先本机检索，短时缓存确认的空结果",
+    "驻留": "cold",
+    "主入口样例": "quotes:9349 / ios_engine:BUILTIN_STOCKS"
+  },
+  {
+    "domain": "industry",
+    "对象": "行业与板块映射",
+    "归属": "market",
+    "隔离与主键补充": "taxonomy+asOf+membershipRev",
+    "刷新与失效": "成分变化使相关排名失效",
+    "降级": "无行业时只提供已知范围排名",
+    "驻留": "cold",
+    "主入口样例": "strategy:11934 / leaders_v325:82"
+  },
+  {
+    "domain": "fx",
+    "对象": "汇率与货币单位",
+    "归属": "market",
+    "隔离与主键补充": "base+quote+sourcePolicy+observedAt",
+    "刷新与失效": "换汇前验证时点，展示可短暂复用",
+    "降级": "估算汇率标明来源，禁据此记成交",
+    "驻留": "cold",
+    "主入口样例": "util:1307 / ios_engine:137"
+  },
+  {
+    "domain": "nav",
+    "对象": "场外基金净值与目录",
+    "归属": "market",
+    "隔离与主键补充": "fundCode+navDay+publishTime+adjust",
+    "刷新与失效": "净值按披露日期追补，估值独立",
+    "降级": "只显示上一披露日并注明",
+    "驻留": "cold",
+    "主入口样例": "quotes:9349 / ios_quote_hub:2005"
+  },
+  {
+    "domain": "global",
+    "对象": "港美行情与跨市场日历",
+    "归属": "market",
+    "隔离与主键补充": "venue+currency+session+zone+adjust",
+    "刷新与失效": "按交易所日期、半日市和夏令时切段",
+    "降级": "手动源不可替换时显式报错",
+    "驻留": "cold",
+    "主入口样例": "quotes:4329 / ios_engine:3232"
+  },
+  {
+    "domain": "crypto",
+    "对象": "数字资产行情",
+    "归属": "market",
+    "隔离与主键补充": "venue+pair+interval+quoteCurrency",
+    "刷新与失效": "连续交易按来源时间窗滚动，不套用A股休市",
+    "降级": "市场或计价币不同不合并",
+    "驻留": "cold",
+    "主入口样例": "quotes:7063 / ios_engine:3449"
+  },
+  {
+    "domain": "profile",
+    "对象": "公司资料与财务",
+    "归属": "market",
+    "隔离与主键补充": "instrument+period+publishedAt+schema",
+    "刷新与失效": "按公告可得日修订，过期异步拉新",
+    "降级": "旧值标报告期与披露日",
+    "驻留": "cold",
+    "主入口样例": "quotes:6972 / ios_engine:profile_lkg_v1"
+  },
+  {
+    "domain": "news",
+    "对象": "公告、交易资格与风险",
+    "归属": "market",
+    "隔离与主键补充": "instrument+eventId+availableAt",
+    "刷新与失效": "按事件水位去重，风险复核独立于价格",
+    "降级": "接口失败代表未知，禁代入无风险",
+    "驻留": "pinned",
+    "主入口样例": "v26_decision:903 / leaders_v325:368"
+  },
+  {
+    "domain": "flow",
+    "对象": "资金流、热榜、筹码",
+    "归属": "market",
+    "隔离与主键补充": "instrument+bucket+source+algorithm",
+    "刷新与失效": "同窗批取；快照标注采样覆盖",
+    "降级": "不完整不参与强度加分",
+    "驻留": "cold",
+    "主入口样例": "astock_intel:194 / util:10144"
+  },
+  {
+    "domain": "features",
+    "对象": "指标与逐股特征",
+    "归属": "derived",
+    "隔离与主键补充": "barRevs+window+adjust+engine+params",
+    "刷新与失效": "历史修订从最早受影响日回算，递推算至末日",
+    "降级": "缓存失效时从本地行情计算",
+    "驻留": "volatile",
+    "主入口样例": "strategy:8039 / ios_quant_worker.js"
+  },
+  {
+    "domain": "leaders",
+    "对象": "龙头与同伴快照",
+    "归属": "derived",
+    "隔离与主键补充": "universeRev+barsRoot+sectorRev+rule+day",
+    "刷新与失效": "每份完整清单算一次，风险另挂",
+    "降级": "区分全池、局域网副本与自选近似",
+    "驻留": "volatile",
+    "主入口样例": "strategy:11929 / leaders_v325:217"
+  },
+  {
+    "domain": "radar",
+    "对象": "扫描与市场宽度",
+    "归属": "derived",
+    "隔离与主键补充": "universeRev+benchmarkRev+featureRoot+asOf",
+    "刷新与失效": "覆盖变化触发，部分结果不替换完整结果",
+    "降级": "展示覆盖和缺失原因",
+    "驻留": "volatile",
+    "主入口样例": "v6_portfolio:6755 / ios_engine:radarCache"
+  },
+  {
+    "domain": "u1",
+    "对象": "今日决策与仓位建议",
+    "归属": "derived",
+    "隔离与主键补充": "accountRev+ledgerRev+config+poolRoot+decisionClock",
+    "刷新与失效": "任何依赖变化失效，复核后冻结",
+    "降级": "旧结论仅供查看，禁止执行",
+    "驻留": "volatile",
+    "主入口样例": "v6_portfolio:14310 / ios_modules:10454"
+  },
+  {
+    "domain": "replay",
+    "对象": "回测、分析、归因与研究",
+    "归属": "derived",
+    "隔离与主键补充": "datasetId+cutoff+capital+priceModel+cost+engine",
+    "刷新与失效": "锁定数据清单与随机种子，禁止隐式联网补历史",
+    "降级": "有缺口展示缺口，不改旧结果",
+    "驻留": "volatile",
+    "主入口样例": "v6_portfolio:5337 / ios_quant.js"
+  },
+  {
+    "domain": "evidence",
+    "对象": "冻结计划、研究输入清单与签署记录",
+    "归属": "audit",
+    "隔离与主键补充": "account+runId+eventId",
+    "刷新与失效": "只追加更正，不覆盖",
+    "降级": "缺证据时标为不可复验",
+    "驻留": "protected",
+    "主入口样例": "store:3486 / ios_modules.js"
+  },
+  {
+    "domain": "watch",
+    "对象": "自选、分组、顺序、删除标记",
+    "归属": "user",
+    "隔离与主键补充": "user+watchId+device+opId",
+    "刷新与失效": "操作日志增量同步，所有对端确认前保留墓碑",
+    "降级": "离线编辑排队，冲突可见",
+    "驻留": "protected",
+    "主入口样例": "store:663 / ios_lan_autosync:218"
+  },
+  {
+    "domain": "account",
+    "对象": "现金、持仓、实盘、模拟盘、待处理订单",
+    "归属": "user",
+    "隔离与主键补充": "owner+accountType+accountId+seq",
+    "刷新与失效": "主写端事务提交，重试按事件编号查原结果",
+    "降级": "主端离线只读，严禁重放成新单",
+    "驻留": "protected",
+    "主入口样例": "store:1723 / ios_engine:5324"
+  },
+  {
+    "domain": "journal",
+    "对象": "成交导入、交易日志、资金流与日净值",
+    "归属": "user",
+    "隔离与主键补充": "account+fillId+source+revision",
+    "刷新与失效": "按事件与更正序号，重导不重复计数",
+    "降级": "事务失败保留原本，恢复前核对",
+    "驻留": "protected",
+    "主入口样例": "store:3037,3699 / ios_engine:12596"
+  },
+  {
+    "domain": "alerts",
+    "对象": "提醒条件、触发状态与通知去重",
+    "归属": "user",
+    "隔离与主键补充": "account+ruleId+version+crossing",
+    "刷新与失效": "改规则增版，跨端只指定一个发送者",
+    "降级": "无证据不误报，失败显式待处理",
+    "驻留": "protected",
+    "主入口样例": "store:4593 / ios_engine:price_alerts"
+  },
+  {
+    "domain": "prefs",
+    "对象": "策略、界面、设备设置",
+    "归属": "config",
+    "隔离与主键补充": "scope+owner+schema+key",
+    "刷新与失效": "验证后原子提交，仅失效依赖子图",
+    "降级": "未知字段隔离并保留原配置",
+    "驻留": "protected",
+    "主入口样例": "store:1422 / ios_engine:1583"
+  },
+  {
+    "domain": "secret",
+    "对象": "端点凭据与配对材料",
+    "归属": "secret",
+    "隔离与主键补充": "device+purpose+secretRef",
+    "刷新与失效": "独立凭据保管，轮换时失效相关会话",
+    "降级": "缺失请求重新配置，禁止同步与日志",
+    "驻留": "protected",
+    "主入口样例": "store:1152 / ios_engine:1457"
+  },
+  {
+    "domain": "sync",
+    "对象": "同步基线、断点、操作回执",
+    "归属": "sync",
+    "隔离与主键补充": "peerId+owner+domain+baseRev+manifestHash",
+    "刷新与失效": "校验并提交块后推进；仅精确匹配可续传",
+    "降级": "重连重新握手，未完成不宣告成功",
+    "驻留": "protected",
+    "主入口样例": "util:2372 / ios_lan_autosync:1082"
+  },
+  {
+    "domain": "backup",
+    "对象": "备份、恢复与离线包",
+    "归属": "backup",
+    "隔离与主键补充": "owner+kind+schema+snapshotId",
+    "刷新与失效": "导入先暂存，逐对象验证，再切换指针",
+    "降级": "损坏保留原库，备份独立保留",
+    "驻留": "protected",
+    "主入口样例": "store:2203 / ios_sync_kit:495"
+  },
+  {
+    "domain": "projection",
+    "对象": "小组件、灵动岛及后台投影",
+    "归属": "derived",
+    "隔离与主键补充": "owner+audience+privacyRev+sourceRev",
+    "刷新与失效": "只发布脱敏完整快照，切账号撤销旧投影",
+    "降级": "超时显示上次时间，无权写账",
+    "驻留": "volatile",
+    "主入口样例": "HaoziActivityAttributes:761 / HaoziWidgets:444"
+  },
+  {
+    "domain": "health",
+    "对象": "诊断、源健康与策略清单",
+    "归属": "ops",
+    "隔离与主键补充": "provider+venue+capability+policyRev",
+    "刷新与失效": "按窗口统计，断路半开探测，日志限额",
+    "降级": "故障时保留最小诊断，不全清冷却",
+    "驻留": "bounded",
+    "主入口样例": "quotes:8179 / ios_quote_hub:242"
+  },
+  {
+    "domain": "notify",
+    "对象": "Webhook 与推送交付",
+    "归属": "effect",
+    "隔离与主键补充": "destinationRef+eventId+deliveryId",
+    "刷新与失效": "独立队列，禁止缓存写操作和无条件重试",
+    "降级": "未知送达先查重，用户可见失败",
+    "驻留": "protected",
+    "主入口样例": "astock_intel:435 / util:7537 / ios_engine:5950"
+  }
+]

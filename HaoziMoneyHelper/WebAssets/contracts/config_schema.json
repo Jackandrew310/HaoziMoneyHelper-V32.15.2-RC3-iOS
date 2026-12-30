@@ -1,0 +1,1064 @@
+{
+  "schema_version": 2,
+  "strategy_spec_version": "v32.6.0-ssot",
+  "strategy_spec_hash": "4f0c98f754652026",
+  "field_count": 78,
+  "fields": {
+    "accent_palette": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render",
+        "projection"
+      ],
+      "type": "string",
+      "default": "champagne"
+    },
+    "auto_monitor_cn": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render"
+      ],
+      "type": "bool",
+      "default": true
+    },
+    "auto_refresh": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render"
+      ],
+      "type": "bool",
+      "default": true
+    },
+    "data_source": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "quote",
+        "minute"
+      ],
+      "type": "string",
+      "default": "auto"
+    },
+    "keep_alive_on_close": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render",
+        "projection"
+      ],
+      "type": "bool",
+      "default": false
+    },
+    "lan_auto_sync": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render"
+      ],
+      "type": "bool",
+      "default": true
+    },
+    "mode": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "string",
+      "default": "s1_vol_tgt"
+    },
+    "monitor_interval": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "quote",
+        "minute"
+      ],
+      "type": "int",
+      "min": 15,
+      "max": 600,
+      "default": 180
+    },
+    "params.atr_mult": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 2.2
+    },
+    "params.box_er10_min": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.22
+    },
+    "params.box_er10_strong": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.36
+    },
+    "params.box_z_lock": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 1.75
+    },
+    "params.box_z_max": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.35
+    },
+    "params.buy_threshold": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.7
+    },
+    "params.cash_yield_annual": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "int",
+      "default": 0
+    },
+    "params.cost_bps": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "min": 0.0,
+      "max": 200.0,
+      "default": 15.0,
+      "ssot_locked": true
+    },
+    "params.d14a_atr_mult": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 2.4
+    },
+    "params.d14a_er_min": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.15
+    },
+    "params.d14a_partial_tp_enabled": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "bool",
+      "default": true
+    },
+    "params.dk_atr_len": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "int",
+      "default": 14
+    },
+    "params.dk_atr_mult": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 2.4
+    },
+    "params.dk_cmf_thresh": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": -0.02
+    },
+    "params.dk_max_bias60": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.22
+    },
+    "params.er_trend_threshold": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.25
+    },
+    "params.initial_capital": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "min": 10000.0,
+      "max": 1000000000.0,
+      "default": 1000000.0,
+      "ssot_locked": true
+    },
+    "params.max_gap_pct": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 5.0
+    },
+    "params.position_pct": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 100.0
+    },
+    "params.reg_window": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "int",
+      "default": 18
+    },
+    "params.sell_threshold": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": -0.55
+    },
+    "params.v2_rsrs_strong": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.55
+    },
+    "params.v5_box_lock_z": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 1.85
+    },
+    "params.v5_chase_z": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.35
+    },
+    "params.v5_dna_window": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "int",
+      "default": 120
+    },
+    "params.v5_k_atr_cap": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 2.65
+    },
+    "params.v5_k_atr_floor": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 2.05
+    },
+    "params.v5_llt_period": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "int",
+      "default": 20
+    },
+    "params.v5_ma60_flat": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.015
+    },
+    "params.v5_pullback_q": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.82
+    },
+    "params.v5_rsrs_cap": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 1.15
+    },
+    "params.v5_rsrs_floor": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.45
+    },
+    "params.v5_rsrs_q": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.72
+    },
+    "params.v5_sei_strong": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.45
+    },
+    "params.v5_v_ser10": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.35
+    },
+    "params.v5_v_z": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": -1.8
+    },
+    "params.v6_double_top_cooldown": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "int",
+      "default": 22
+    },
+    "params.v6_peer_confirm": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "int",
+      "default": 1
+    },
+    "params.v6_rsrs_strong": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.75
+    },
+    "params.v7_atr_len": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "int",
+      "default": 12
+    },
+    "params.v7_base_mult": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 2.2
+    },
+    "params.v7_climax_mult": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 1.1
+    },
+    "params.v7_climax_vr": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 1.8
+    },
+    "params.v7_high_mult": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 1.4
+    },
+    "params.v7_high_profit": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.25
+    },
+    "params.v7_mid_mult": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 1.8
+    },
+    "params.v7_mid_profit": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.12
+    },
+    "params.v7_shadow_damp": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.25
+    },
+    "params.weak_buy_threshold": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "number",
+      "default": 0.0
+    },
+    "params.z_window": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "int",
+      "default": 250
+    },
+    "pc_server_url": {
+      "scope": "local_secret",
+      "syncable": false,
+      "resettable": false,
+      "sensitive": true,
+      "invalidates": [
+        "sync",
+        "notify"
+      ],
+      "type": "string",
+      "default": ""
+    },
+    "price_alerts": {
+      "scope": "user_state",
+      "syncable": true,
+      "resettable": false,
+      "sensitive": false,
+      "invalidates": [
+        "account",
+        "projection"
+      ],
+      "type": "list",
+      "default": []
+    },
+    "radar_sizing": {
+      "scope": "strategy_config",
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ],
+      "type": "enum",
+      "values": [
+        "dynamic",
+        "weight_nav",
+        "fixed"
+      ],
+      "default": "dynamic",
+      "ssot_locked": true
+    },
+    "radar_url": {
+      "scope": "local_secret",
+      "syncable": false,
+      "resettable": false,
+      "sensitive": true,
+      "invalidates": [
+        "sync",
+        "notify"
+      ],
+      "type": "string",
+      "default": ""
+    },
+    "range": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render"
+      ],
+      "type": "string",
+      "default": "1y"
+    },
+    "refresh_sec": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "quote",
+        "minute"
+      ],
+      "type": "int",
+      "min": 15,
+      "max": 600,
+      "default": 30
+    },
+    "sound": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render",
+        "projection"
+      ],
+      "type": "bool",
+      "default": true
+    },
+    "theme": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render",
+        "projection"
+      ],
+      "type": "string",
+      "default": "dark"
+    },
+    "use_pc_server": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render"
+      ],
+      "type": "bool",
+      "default": false
+    },
+    "v1700_committed_fills": {
+      "scope": "user_state",
+      "syncable": true,
+      "resettable": false,
+      "sensitive": false,
+      "invalidates": [
+        "account",
+        "projection"
+      ],
+      "type": "list",
+      "default": []
+    },
+    "watchlist_order_ts": {
+      "scope": "user_state",
+      "syncable": true,
+      "resettable": false,
+      "sensitive": false,
+      "invalidates": [
+        "account",
+        "projection"
+      ],
+      "type": "int",
+      "default": 0
+    },
+    "wechat_push_enabled": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render"
+      ],
+      "type": "bool",
+      "default": false
+    },
+    "wechat_push_monitor": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render"
+      ],
+      "type": "bool",
+      "default": true
+    },
+    "wechat_push_sim": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render"
+      ],
+      "type": "bool",
+      "default": true
+    },
+    "wechat_quiet_end": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render"
+      ],
+      "type": "string",
+      "default": "08:30"
+    },
+    "wechat_quiet_start": {
+      "scope": "device_prefs",
+      "syncable": false,
+      "resettable": true,
+      "sensitive": false,
+      "invalidates": [
+        "render"
+      ],
+      "type": "string",
+      "default": "23:30"
+    },
+    "wechat_webhook_url": {
+      "scope": "local_secret",
+      "syncable": false,
+      "resettable": false,
+      "sensitive": true,
+      "invalidates": [
+        "sync",
+        "notify"
+      ],
+      "type": "string",
+      "default": ""
+    },
+    "ssot.enable_v323_left_tail": {
+      "scope": "strategy_config",
+      "type": "bool",
+      "default": true,
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "ssot_locked": true,
+      "invalidates": [
+        "u1",
+        "replay",
+        "features",
+        "leaders"
+      ]
+    },
+    "ssot.min_universe_for_dynamic_pct": {
+      "scope": "strategy_config",
+      "type": "int",
+      "min": 200,
+      "max": 5000,
+      "default": 2000,
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "ssot_locked": true,
+      "invalidates": [
+        "u1",
+        "replay",
+        "radar"
+      ]
+    },
+    "ssot.hist_days_window": {
+      "scope": "strategy_config",
+      "type": "int",
+      "min": 260,
+      "max": 3650,
+      "default": 1095,
+      "syncable": true,
+      "resettable": true,
+      "sensitive": false,
+      "ssot_locked": true,
+      "invalidates": [
+        "u1",
+        "replay"
+      ]
+    }
+  }
+}

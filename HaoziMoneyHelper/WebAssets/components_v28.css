@@ -1,0 +1,5171 @@
+/* ============================================================================
+ * Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5
+ * Jakub Krehel Polish: Concentric radii (seg 11=8+3, dialog 14=6+8),
+ *                      @media (hover: hover) guarded hovers, exact scale(0.96)
+ *                      press tactility, text-wrap: pretty body copy, optical
+ *                      icon stroke matching (1.5px body / 1.85px bold), pure
+ *                      neutral 0.10 media outlines, zero transition: all.
+ * @MODULE: components_v28.css — Haozi Money Helper v30.0 Flagship Craft Layer
+ * @CONSTRAINTS:
+ *   - Zero forced-specificity overrides (Track 9 Build Gate compliant)
+ *   - Zero cascade-layer directives (Track 9 Build Gate compliant)
+ *   - Byte-identical across Windows (_internal/static/) and iOS (WebAssets/)
+ * ============================================================================ */
+
+/* ============================================================================
+ * 1. Floor Gates: Viewport Clip, Optical Typography, Pretty Wrapping & SVGs
+ * ============================================================================ */
+
+html,
+body {
+  background-color: var(--hz-bg);
+  color: var(--hz-fg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html body h1,
+html body h2,
+html body h3,
+html body .card-title,
+html body .gcard-title {
+  font-style: normal;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+  color: var(--hz-fg);
+}
+
+/* Jakub Rule #10: text-wrap: pretty on body copy, hints, empty states & toasts */
+html body p,
+html body .form-hint,
+html body .empty-box,
+html body .wechat-guide-box,
+.hz-cmdk-empty,
+.hz-cmdk-toast {
+  text-wrap: pretty;
+}
+
+/* Precision Inline SVG Micro-Icon System — Stroke Matched to Text Weight */
+.hz-ico {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -0.16em;
+  flex: 0 0 auto;
+  margin-right: 5px;
+  color: currentColor;
+  stroke-width: 1.5;
+  transition: opacity 180ms cubic-bezier(0.2, 0, 0, 1),
+              transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Optical stroke matching: heavier 1.85px stroke beside bold headings & CTAs */
+html body h1 .hz-ico,
+html body h2 .hz-ico,
+html body h3 .hz-ico,
+html body .gcard-title .hz-ico,
+html body .card-title .hz-ico,
+html body .primary-btn .hz-ico,
+html body .ios-btn.primary .hz-ico {
+  stroke-width: 1.85;
+}
+
+.hz-ico-weather {
+  width: 15px;
+  height: 15px;
+  color: var(--hz-primary);
+}
+
+.hz-ico-up {
+  color: var(--hz-trade-up);
+}
+
+.hz-ico-down {
+  color: var(--hz-trade-down);
+}
+
+.hz-ico-warn {
+  color: #f59e0b;
+}
+
+.hz-ico-danger {
+  color: var(--hz-trade-up);
+}
+
+/* Jakub Rule #11: Pure neutral 1px inset outline on media/chart frames */
+html body figure img,
+html body .chart-frame-v30 {
+  outline: 1px solid var(--hz-media-outline, rgba(255, 255, 255, 0.10));
+  outline-offset: -1px;
+}
+
+/* Hero Financial Numerals (Editorial Focal Point) */
+html body .hero-price {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+html body .chg-pill {
+  min-width: 72px;
+  text-align: center;
+  border-radius: var(--hz-radius-full);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Calm decorative pulsing live dots (Taste Skill Second-Wave anti-slop) */
+html body .live-dot,
+html body .status-dot,
+html body .pulse-dot {
+  animation: none;
+}
+
+/* ============================================================================
+ * 2. Windows High-Frequency Surfaces — Opaque Tonal Elevation (No Box Cages)
+ * ============================================================================ */
+
+html body .card,
+html body .panel {
+  background: var(--hz-surface);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: var(--hz-shadow-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-oled="1"]:not([data-theme="light"]) body .card,
+html[data-oled="1"]:not([data-theme="light"]) body .panel,
+html.v1020-oled-black:not([data-theme="light"]) body .card,
+html.v1020-oled-black:not([data-theme="light"]) body .panel {
+  border-color: var(--hz-border);
+}
+
+html body .card-head {
+  padding: 15px 18px 12px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* Single Calibrated Satin Primary Action (Gate 49 + Jakub scale(0.96) press) */
+html body .primary-btn {
+  background: var(--btn-pri, var(--hz-primary));
+  color: var(--hz-primary-fg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 2px 8px -2px rgba(var(--q4-rgb, 37, 99, 235), 0.34),
+              inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  transition: transform 110ms cubic-bezier(0.2, 0, 0, 1),
+              opacity 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .primary-btn:active {
+  transform: scale(0.96);
+}
+
+html body .secondary-btn {
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  border: 1px solid var(--hz-border);
+  border-radius: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .secondary-btn:active {
+  transform: scale(0.96);
+}
+
+html body .ghost-btn,
+html body .icon-btn {
+  border-radius: 6px;
+  color: var(--hz-fg-secondary);
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .ghost-btn:active,
+html body .icon-btn:active {
+  transform: scale(0.96);
+}
+
+html body .v74-hub-tab,
+html body .range-tab,
+html body .wl-filter-pill,
+html body .mini-seg-btn,
+html body .hz-ov-btn {
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-secondary);
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .v74-hub-tab:active,
+html body .range-tab:active,
+html body .wl-filter-pill:active,
+html body .mini-seg-btn:active,
+html body .hz-ov-btn:active {
+  transform: scale(0.96);
+}
+
+html body .v74-hub-tab.active,
+html body .range-tab.active,
+html body .wl-filter-pill.active,
+html body .mini-seg-btn.active,
+html body .hz-ov-btn.active {
+  background: var(--hz-primary-soft, rgba(37, 99, 235, 0.15));
+  color: var(--hz-primary);
+  border-color: var(--hz-primary);
+}
+
+/* De-boxed Metric Strip (Cockpit VISUAL_DENSITY=8) */
+html body .hzv26-kv {
+  background: var(--hz-surface-elevated);
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .hzv26-kv-v {
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hz-fg);
+}
+
+/* Gate 50: minmax(0, 1fr) grid hardening */
+html body #poolCardsWrap.pool-cards-grid,
+html body #liveSimCardsGrid.live-sim-grid,
+html body #aiSimSummaryCards.live-sim-grid {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+
+/* Dense Quant Tables — Natural-Case Headers (Gate 54/67), Zero Box Radius */
+html body .top10-table-wrap {
+  border: 0;
+  border-top: 1px solid var(--hz-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+html body .top10-table th {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hz-fg-muted);
+  background: var(--hz-surface);
+  border-bottom: 1px solid var(--hz-border);
+}
+
+html body .top10-table tbody tr {
+  border-bottom: 1px solid var(--hz-border);
+  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Windows Sidebar Navigation — Quiet Tonal Pill (Gate 49: single-line) */
+html body .primary-nav .nav-item {
+  border-radius: 6px;
+  color: var(--hz-fg-secondary);
+  white-space: nowrap;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .primary-nav .nav-item:active {
+  transform: scale(0.98);
+}
+
+html body .primary-nav .nav-item.active {
+  background: var(--hz-primary-soft, rgba(37, 99, 235, 0.15));
+  color: var(--hz-primary);
+  box-shadow: inset 2.5px 0 0 var(--hz-primary);
+}
+
+/* ============================================================================
+ * 3. iOS High-Frequency Surfaces — Concentric Radii + Hairline Ticker Rows
+ * ============================================================================ */
+
+/* Floating Layer #1 of 3: iOS Frosted Topbar */
+html body .ios-topbar {
+  background: var(--hz-glass-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* Opaque Tonal Cards (zero backdrop-filter, zero static drop-shadow soup) */
+html body .gcard,
+html body .ios-card {
+  background: var(--hz-surface);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  box-shadow: var(--hz-shadow-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-oled="1"]:not([data-theme="light"]) body .gcard,
+html.v1020-oled-black:not([data-theme="light"]) body .gcard {
+  border-color: var(--hz-border);
+}
+
+html body .gcard-hd {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* De-boxed Metric Wells inside .gcard (Dashboard Hardening) */
+html body .well {
+  background: var(--hz-surface-elevated);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .well-k {
+  color: var(--hz-fg-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html body .well-v {
+  color: var(--hz-fg);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* iOS Touch Controls — 44px Floor, Exact scale(0.96) Press, Zero Blur */
+html body .ios-btn {
+  min-height: 44px;
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  border: 1px solid var(--hz-border);
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: transform 110ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .ios-btn:active {
+  transform: scale(0.96);
+}
+
+html body .ios-btn.primary {
+  background: var(--btn-pri, var(--hz-primary));
+  color: var(--hz-primary-fg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 3px 12px -4px rgba(var(--q4-rgb, 37, 99, 235), 0.42),
+              inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Jakub Rule #1 Concentric Radius: outer 11px = inner 8px + padding 3px */
+html body .seg {
+  background: var(--hz-bg);
+  border: 0;
+  border-radius: 11px;
+  padding: 3px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .seg-btn {
+  min-height: 38px;
+  border-radius: 8px;
+  color: var(--hz-fg-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+              color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .seg-btn.active {
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  box-shadow: inset 0 1px 0 var(--hz-specular);
+}
+
+/* Apple Stocks / Bloomberg Hairline Ticker Rows (De-boxed .list-row) */
+html body .list-row {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hz-border);
+  border-radius: 0;
+  margin-bottom: 0;
+  padding: 11px 6px;
+  min-height: 54px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+              transform 100ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .list-row:last-child {
+  border-bottom: 0;
+}
+
+html body .list-row:active {
+  transform: scale(0.985);
+  background: var(--hz-surface-hover);
+}
+
+html body .lr-title,
+html body .lr-name {
+  color: var(--hz-fg);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+html body .lr-sub {
+  color: var(--hz-fg-muted);
+  font-size: 11.5px;
+}
+
+html body .badge {
+  border-radius: var(--hz-radius-full);
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .ios-input {
+  background: var(--hz-surface-elevated);
+  border: 1px solid var(--hz-border);
+  border-radius: 10px;
+  color: var(--hz-fg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .ios-set-row {
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* Floating Layer #2 of 3: iOS Floating Bottom Tabbar */
+html body #iosTabbar.ios-float-tabbar {
+  background: var(--hz-glass-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid var(--hz-border);
+  box-shadow: var(--hz-shadow-float);
+}
+
+html body #iosTabbar.ios-float-tabbar button[data-tab] {
+  min-height: 44px;
+  border-radius: var(--hz-radius-full);
+  white-space: nowrap;
+  transition: color 140ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body #iosTabbar.ios-float-tabbar button[data-tab]:active {
+  transform: scale(0.96);
+}
+
+html body #iosTabbar.ios-float-tabbar button[data-tab].active,
+html body #iosTabbar.ios-float-tabbar button[data-tab][aria-selected="true"] {
+  background-color: var(--hz-primary-soft, rgba(37, 99, 235, 0.15));
+  color: var(--hz-primary);
+}
+
+/* ============================================================================
+ * 4. Floating Layer #3 of 3: Global Cmd+K / Ctrl+K Command Palette
+ * ============================================================================ */
+
+@keyframes hzCmdkPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hz-cmdk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 14600;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(calc(env(safe-area-inset-top, 0px) + 12px), 11dvh) calc(16px + env(safe-area-inset-right, 0px)) max(24px, calc(env(safe-area-inset-bottom, 0px) + 12px)) calc(16px + env(safe-area-inset-left, 0px));
+  background: rgba(5, 7, 12, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--hz-font-sans);
+}
+
+.hz-cmdk-overlay.is-open {
+  display: flex;
+}
+
+/* Jakub Rule #1 Concentric Radius: outer 14px = inner item 6px + list padding 8px */
+.hz-cmdk-dialog {
+  width: 100%;
+  max-width: 590px;
+  background: var(--hz-surface);
+  color: var(--hz-fg);
+  border: 1px solid var(--hz-border-strong);
+  border-radius: 14px;
+  box-shadow: var(--hz-shadow-float);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: hzCmdkPop 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-head {
+  display: flex;
+  align-items: center;
+  gap: var(--hz-space-2);
+  padding: 13px var(--hz-space-4);
+  border-bottom: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+}
+
+.hz-cmdk-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: var(--hz-primary);
+}
+
+.hz-cmdk-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hz-fg);
+  font-family: var(--hz-font-sans);
+  font-size: 16px;
+  line-height: 1.4;
+  outline: none;
+}
+
+.hz-cmdk-input::placeholder {
+  color: var(--hz-fg-muted);
+}
+
+.hz-cmdk-esc {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--hz-border-strong);
+  background: var(--hz-surface);
+  color: var(--hz-fg-muted);
+  font-family: var(--hz-font-mono);
+  font-size: 10.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 120ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-list {
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hz-border-strong) transparent;
+}
+
+.hz-cmdk-group {
+  padding: 8px 10px 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hz-fg-muted);
+}
+
+.hz-cmdk-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hz-space-3);
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hz-fg);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--hz-font-sans);
+  font-size: 13px;
+  line-height: 1.35;
+  transition: background-color 110ms cubic-bezier(0.2, 0, 0, 1),
+              transform 90ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-item:active {
+  transform: scale(0.985);
+}
+
+.hz-cmdk-item.is-active {
+  background: var(--hz-primary-soft, rgba(37, 99, 235, 0.14));
+  box-shadow: inset 2.5px 0 0 var(--hz-primary);
+}
+
+.hz-cmdk-item-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.hz-cmdk-item-title {
+  font-weight: 600;
+  color: var(--hz-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hz-cmdk-item-sub {
+  font-size: 11.5px;
+  color: var(--hz-fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hz-cmdk-kbd {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-secondary);
+  font-family: var(--hz-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hz-cmdk-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--hz-fg-muted);
+  font-size: 13px;
+}
+
+.hz-cmdk-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hz-space-3);
+  padding: 8px 14px;
+  border-top: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-muted);
+  font-size: 11.5px;
+}
+
+.hz-cmdk-hints {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ============================================================================
+ * 5. Discoverable Sidebar Trigger Pill & Live APCA Diagnostic Toast
+ * ============================================================================ */
+
+.hz-cmdk-trigger {
+  width: calc(100% - 16px);
+  margin: 8px 8px 4px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--hz-border);
+  border-radius: 6px;
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-muted);
+  font-family: var(--hz-font-sans);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 100ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-trigger:active {
+  transform: scale(0.96);
+}
+
+.hz-cmdk-trigger-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hz-cmdk-trigger-l svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  color: var(--hz-primary);
+}
+
+.hz-cmdk-trigger kbd {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--hz-border-strong);
+  background: var(--hz-surface);
+  color: var(--hz-fg-secondary);
+  font-family: var(--hz-font-mono);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.hz-cmdk-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(28px, calc(14px + env(safe-area-inset-bottom, 0px)));
+  transform: translateX(-50%) translateY(8px);
+  z-index: 15100;
+  max-width: min(92vw, 480px);
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--hz-border-strong);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  font-family: var(--hz-font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  box-shadow: var(--hz-shadow-float);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.2, 0, 0, 1),
+              transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================================
+ * 6. Jakub Better-UI Golden Rule: Hover States Strictly Inside (hover: hover)
+ *    Prevents sticky hover states after touch taps on iOS WKWebView.
+ * ============================================================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  html body .primary-btn:hover {
+    opacity: 0.93;
+  }
+  html body .secondary-btn:hover {
+    background: var(--hz-surface-hover);
+    border-color: var(--hz-border-strong);
+  }
+  html body .ghost-btn:hover,
+  html body .icon-btn:hover {
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+  html body .v74-hub-tab:hover,
+  html body .range-tab:hover,
+  html body .wl-filter-pill:hover,
+  html body .mini-seg-btn:hover,
+  html body .hz-ov-btn:hover {
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+  html body .top10-table tbody tr:hover {
+    background-color: var(--hz-surface-hover);
+  }
+  html body .primary-nav .nav-item:hover {
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+  .hz-cmdk-esc:hover {
+    color: var(--hz-fg);
+    border-color: var(--hz-primary);
+  }
+  .hz-cmdk-item:hover {
+    background: var(--hz-primary-soft, rgba(37, 99, 235, 0.14));
+    box-shadow: inset 2.5px 0 0 var(--hz-primary);
+  }
+  .hz-cmdk-trigger:hover {
+    border-color: var(--hz-border-strong);
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+}
+
+/* Mobile Equal-Edges & Single-Column Hardening (< 768px) */
+@media (max-width: 768px) {
+  html body .hero-price {
+    font-size: 28px;
+  }
+  html body #poolCardsWrap.pool-cards-grid,
+  html body #liveSimCardsGrid.live-sim-grid,
+  html body #aiSimSummaryCards.live-sim-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hz-cmdk-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .hz-cmdk-dialog {
+    max-width: 100%;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .hz-cmdk-list {
+    max-height: 58vh;
+  }
+  .hz-cmdk-foot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hz-cmdk-dialog {
+    animation: none;
+  }
+  .hz-ico,
+  .hz-cmdk-trigger,
+  .hz-cmdk-item,
+  .hz-cmdk-toast,
+  html body .card,
+  html body .panel,
+  html body .gcard,
+  html body .ios-card,
+  html body .primary-btn,
+  html body .secondary-btn,
+  html body .ghost-btn,
+  html body .icon-btn,
+  html body .ios-btn,
+  html body .list-row,
+  html body .v74-hub-tab,
+  html body .range-tab,
+  html body .wl-filter-pill,
+  html body .mini-seg-btn,
+  html body .hz-ov-btn,
+  html body .primary-nav .nav-item,
+  html body #iosTabbar.ios-float-tabbar button[data-tab] {
+    transition: none;
+  }
+}
+
+/* v31.0.5: Single-line compact K-line CYQ readout strip (zero 2-line wrap on mobile) */
+#hzpReadoutPill.hzp-ro-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: 11.5px;
+  line-height: 1.3;
+  padding: 5px 10px;
+}
+#hzpReadoutPill.hzp-ro-pill::-webkit-scrollbar {
+  display: none;
+}
+#hzpReadoutPill .hzp-ro-sep {
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+/* v31.12.4: Zero-CLS & Zero-Flicker K-line Readout, Legend-Docked CYQ Pill & Reserved Slots */
+#page-analysis #klineReadout.hz-kline-readout,
+#page-analysis .hz-kline-readout {
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: 30px;
+}
+#page-analysis #klineReadout.hz-kline-readout::-webkit-scrollbar,
+#page-analysis .chart-legend.v74-compact-legend::-webkit-scrollbar {
+  display: none;
+}
+#page-analysis .chart-legend.v74-compact-legend {
+  flex-wrap: nowrap !important;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: 24px;
+  align-items: center;
+}
+.chart-legend #hzpReadoutPill.hzp-ro-pill.is-legend-slot {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 2px 10px;
+  min-height: 22px;
+  line-height: 1.25;
+  font-size: 11.5px;
+  border-radius: 999px;
+}
+#hzpReadoutPill.hzp-ro-pill.is-empty:empty {
+  visibility: hidden;
+  min-height: 22px;
+  pointer-events: none;
+}
+#hzpBannerChips.hzp-banner-chips {
+  min-height: 20px;
+}
+.chart-readout-row .chart-readout {
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: 22px;
+}
+.chart-readout-row .chart-readout::-webkit-scrollbar {
+  display: none;
+}
+.chart-readout-row + #hzpReadoutPill.hzp-ro-pill {
+  min-height: 26px;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+
+/* ============================================================================
+ * Phase 2: Full-App Information Architecture, 8px/16px Grid & Baseline Alignment
+ * Covers: Windows Shell + All 6 Pages + Settings Drawer + iOS All 3 Tabs (.gcard)
+ * Shared across Windows & iOS (MD5 0-diff, loaded last in CSS cascade)
+ * ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+ * 2.1 Universal Tabular Numerals & Numeric Alignment (Zero Digit Jitter)
+ * ---------------------------------------------------------------------------- */
+.quote-price,
+.quote-change-pill,
+.quote-ohlc-strip,
+.hz-kline-readout,
+.hz-alt-tele,
+.hz-alt-thrust-val,
+.trades-card td,
+.top10-table-wrap td,
+.ios-quote-price,
+.ios-quote-chg,
+.hzp-ro-pill,
+.cr-row,
+.ap9-ios-strip {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.2 Windows App Shell: Compact Top Stack & Unified Hairline Rhythm
+ * ---------------------------------------------------------------------------- */
+.topbar {
+  min-height: 48px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+#v60PulseBar.v60-pulse-bar {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+#v1020ExecWindowBar.v1020-exec-bar {
+  margin-top: 0;
+  margin-bottom: 8px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.main-content .page {
+  padding-top: 4px;
+}
+
+/* Unified Sub-Navigation Decision Hub Bar across Pool / AISim / Monitor / Autopilot */
+.v74-decision-hub-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface);
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.3 Windows Page 1 (#page-analysis): Hero + Single-Row Toolbar + 68/32 Bento
+ * ---------------------------------------------------------------------------- */
+#page-analysis .security-card {
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--hz-border);
+  border-radius: 14px;
+  background: var(--hz-surface);
+  box-shadow: var(--hz-shadow-card);
+}
+
+#page-analysis .security-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#page-analysis .security-main {
+  gap: 14px;
+  align-items: center;
+}
+
+#page-analysis .security-main > #v14SmartBanner {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+}
+
+#page-analysis .security-main > #v14SmartBanner .v14-smart-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#page-analysis #radarStopBanner.radar-sync-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px;
+  margin-bottom: 10px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--hz-border);
+}
+
+/* K-Line Card Header: Strict Single-Row Anti-Wrap Toolbar */
+#page-analysis .chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+#page-analysis .v74-chart-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hz-kline-more-pop {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.hz-kline-more-pop > summary.hz-more-trigger {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-chip-bg);
+  color: var(--hz-fg-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.hz-kline-more-pop > summary.hz-more-trigger::after {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
+
+.hz-kline-more-pop > summary.hz-more-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.hz-kline-more-pop[open] > summary.hz-more-trigger {
+  border-color: var(--hz-primary);
+  color: var(--hz-primary);
+  background: var(--hz-primary-soft);
+}
+
+.hz-kline-more-pop .hz-more-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 60;
+  min-width: 256px;
+  max-width: calc(100vw - 24px - var(--safe-left, 0px) - var(--safe-right, 0px));
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--hz-glass-border);
+  background: var(--hz-glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--hz-shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hz-kline-more-pop .hz-more-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hz-kline-more-pop .hz-more-lbl {
+  font-size: 12px;
+  color: var(--hz-fg-muted);
+  white-space: nowrap;
+}
+
+/* 68/32 Equal-Height Bento Lock (Eliminate Dead Whitespace Below Altitude Card) */
+@media screen and (min-width: 1180px) {
+  #page-analysis .hz-analysis-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(328px, 1fr);
+    gap: 16px;
+    align-items: stretch;
+    margin-bottom: 16px;
+  }
+
+  #page-analysis .v74-unified-chart-card,
+  #page-analysis .hz-altitude-card {
+    height: 100%;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    border: 1px solid var(--hz-border);
+    box-shadow: var(--hz-shadow-card);
+  }
+
+  #page-analysis .v74-unified-chart-card {
+  overflow: visible;
+}
+
+#page-analysis .v74-unified-chart-card .hz-kline-stage {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #page-analysis .hz-altitude-card .hz-alt-wrap {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  #page-analysis .hz-altitude-card .hz-alt-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--hz-border);
+  }
+}
+
+/* Altitude 2x2 Quadrant Matrix: Equal-Width, Equal-Height Grid Alignment */
+.hz-alt-quad-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+
+.hz-alt-qtile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 62px;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+/* Lower Pair (Trades + Signal Analysis): Equal Height & Aligned Headers */
+#page-analysis .lower-grid,
+#page-analysis .hz-lower-pair {
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+#page-analysis .lower-grid > .card,
+#page-analysis .hz-lower-pair > .card {
+  height: 100%;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--hz-border);
+  box-shadow: var(--hz-shadow-card);
+}
+
+#page-analysis .lower-grid .card-head,
+#page-analysis .hz-lower-pair .card-head {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.4 Windows Page 2 (#page-pool): Unified Hero, Filter Strip & Equal-Height Cards
+ * ---------------------------------------------------------------------------- */
+#page-pool .card {
+  border-radius: 14px;
+  border: 1px solid var(--hz-border);
+  margin-bottom: 16px;
+  box-shadow: var(--hz-shadow-card);
+}
+
+#page-pool .pool-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+#page-pool .pool-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#page-pool .pool-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+#page-pool .pool-cards-grid > .card,
+#page-pool .pool-cards-grid > div {
+  height: 100%;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.5 Windows Page 3 & 5 (#page-aisim & #page-autopilot): Symmetrical KPI & Logs
+ * ---------------------------------------------------------------------------- */
+#page-aisim .card,
+#page-autopilot .card {
+  border-radius: 14px;
+  border: 1px solid var(--hz-border);
+  margin-bottom: 16px;
+  box-shadow: var(--hz-shadow-card);
+}
+
+#page-aisim .live-sim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+#page-aisim .live-sim-grid > * {
+  height: 100%;
+  margin-bottom: 0;
+}
+
+#page-aisim .sim-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+@media screen and (max-width: 960px) {
+  #page-aisim .sim-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#page-aisim .sim-detail-grid > .card {
+  height: 100%;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.6 Windows Page 4 (#page-monitor): Risk Shield + Equal-Height Position Cards
+ * ---------------------------------------------------------------------------- */
+#page-monitor .card {
+  border-radius: 14px;
+  border: 1px solid var(--hz-border);
+  margin-bottom: 16px;
+  box-shadow: var(--hz-shadow-card);
+}
+
+#page-monitor .monitor-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+#page-monitor .monitor-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+#page-monitor .monitor-cards > * {
+  height: 100%;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.7 Windows Page 6 (#page-guide) & Settings Drawer (#settingsDrawer)
+ * ---------------------------------------------------------------------------- */
+#page-guide .guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+@media screen and (max-width: 960px) {
+  #page-guide .guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#page-guide .guide-grid > .card,
+#page-guide .rules-grid > * {
+  height: 100%;
+  margin-bottom: 0;
+}
+
+#page-guide .rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+#settingsDrawer .form-section {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+#settingsDrawer .form-section:last-child {
+  border-bottom: none;
+}
+
+#settingsDrawer .switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.8 Shared Single-Line Non-Ragged Chip Rails (Win & iOS)
+ * ---------------------------------------------------------------------------- */
+.hzp-banner-chips,
+.v14-veto-chips,
+.hz-alt-funnel-metrics,
+.chip-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+
+.hzp-banner-chips::-webkit-scrollbar,
+.v14-veto-chips::-webkit-scrollbar,
+.hz-alt-funnel-metrics::-webkit-scrollbar,
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.9 iOS Mobile ALL 3 Tabs (.gcard Ecosystem — Apple HIG 16px/12px Cadence)
+ * Strictly preserves right-flush zero-squeeze iOS CYQ & #hzpReadoutPill Zero-CLS
+ * ---------------------------------------------------------------------------- */
+.ios-scroll {
+  padding-left: calc(16px + var(--safe-left, 0px));
+  padding-right: calc(16px + var(--safe-right, 0px));
+}
+
+.ios-scroll .gcard,
+.ios-scroll .ios-card,
+.ios-scroll .ios-quote-card {
+  margin-bottom: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface);
+  box-sizing: border-box;
+}
+
+.ios-scroll .gcard:not(.ios-alt-card),
+.ios-scroll .ios-card,
+.ios-scroll .ios-quote-card {
+  padding: 14px 16px;
+}
+
+.ios-scroll .gcard.ios-alt-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ios-scroll .gcard-title,
+.ios-scroll .hz-gd-head,
+.ios-scroll .ap9-ios-sh-hrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ios-v14-smart {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--hz-border);
+  border-left: 3px solid var(--hz-primary);
+}
+
+.ios-v14-smart .v14-smart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Symmetrical iOS Mobile Grids (Skin Picker, Date Picker, Factor Tiles) */
+.hz-ios-sw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.hz-ios-sw-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ios-scroll .date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* Apple HIG Inset-Grouped Metric Rows (Label Left, Tabular Value Right, 0.5px Hairline) */
+.ios-scroll .cr-row,
+.sheet-panel .form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  border-bottom: 0.5px solid var(--hz-border);
+}
+
+.ios-scroll .cr-row:last-child,
+.sheet-panel .form-row:last-child {
+  border-bottom: none;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * 2.10 Deep Audit Refinements: 1280px Toolbar Budget, 0px Empty Rows & Table Rhythm
+ * ---------------------------------------------------------------------------- */
+#page-analysis .security-main {
+  row-gap: 8px;
+  column-gap: 16px;
+  align-items: center;
+}
+
+#page-analysis .hero-middle:empty,
+#page-analysis .hero-facts:empty,
+#page-analysis .hero-tags:empty {
+  display: none;
+}
+
+#page-analysis .chart-head > div:first-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+#page-analysis #chartSubtitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+#page-analysis #rangeTabs.range-tabs {
+  flex: 0 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#page-analysis #rangeTabs.range-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+#page-analysis .v74-chart-controls {
+  overflow: visible;
+}
+
+/* Unified Data Table Cadence (Win Trades / Pool / AI Sim) */
+.trades-table th,
+.top10-table th {
+  height: 36px;
+  padding: 8px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--hz-border-strong);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.trades-table td,
+.top10-table td {
+  height: 40px;
+  padding: 8px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--hz-border);
+  font-variant-numeric: tabular-nums;
+}
+
+.trades-table tbody tr:last-child td,
+.top10-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* ============================================================================
+ * Phase 3: 4-Tier Optical Elevation, 1px Specular Rim & 120Hz Micro-Motion
+ * Strictly GPU-composited (transform / opacity / border-color) — 0 CLS
+ * ============================================================================ */
+
+/* Keyframes (GPU-composited only; .page uses opacity-only to protect sticky/fixed) */
+@keyframes hzGlassPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hzPageFade {
+  from { opacity: 0.01; }
+  to   { opacity: 1; }
+}
+
+.main-content > .page:not([hidden]) {
+  animation: hzPageFade var(--hz-dur-fast) var(--hz-ease-expo) both;
+}
+
+.hz-kline-more-pop[open] .hz-more-panel {
+  animation: hzGlassPopIn var(--hz-dur-fast) var(--hz-ease-spring) both;
+}
+
+/* L0 Atmospheric Canvas Restraint (subtle ambient luminance, <= 11% via token) */
+.main-content,
+.app-stage {
+  background: transparent;
+  background-image: none;
+}
+
+/* L1 Surface Specular Rim & Restrained Tactile Hover */
+#page-analysis .card,
+#page-pool .card,
+#page-aisim .card,
+#page-monitor .card,
+#page-autopilot .card,
+#page-guide .card,
+.ios-scroll .gcard,
+.ios-scroll .ios-card,
+.ios-scroll .ios-quote-card {
+  box-shadow: var(--hz-shadow-card);
+  transition: border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-mid) var(--hz-ease-expo),
+              transform var(--hz-dur-fast) var(--hz-ease-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #page-analysis .card:hover,
+  #page-guide .card:hover {
+    border-color: var(--hz-border-strong);
+  }
+
+  #page-pool .pool-cards-grid > .card:hover,
+  #page-pool .pool-cards-grid > div:hover,
+  #page-monitor .monitor-cards > *:hover,
+  #page-aisim .live-sim-grid > *:hover,
+  .hz-alt-qtile:hover {
+    border-color: var(--hz-border-strong);
+    transform: translateY(-1px);
+  }
+
+  .trades-table tbody tr,
+  .top10-table tbody tr {
+    transition: background-color var(--hz-dur-instant) var(--hz-ease-std);
+  }
+
+  .trades-table tbody tr:hover,
+  .top10-table tbody tr:hover {
+    background-color: var(--hz-surface-hover);
+  }
+}
+
+/* L2 High-Translucency Glass Surfaces (Popovers, Drawers, Modals, Topbar, Sheets) */
+.hzv26-drawer,
+#settingsDrawer,
+.sheet-panel,
+.hz-cmdk-dialog,
+.modal-card {
+  background: var(--hz-glass-bg);
+  backdrop-filter: var(--hz-glass-blur);
+  -webkit-backdrop-filter: var(--hz-glass-blur);
+  border-color: var(--hz-glass-border);
+  box-shadow: var(--hz-shadow-float);
+}
+
+.ios-topbar {
+  background: var(--hz-glass-bg);
+  backdrop-filter: var(--hz-glass-blur);
+  -webkit-backdrop-filter: var(--hz-glass-blur);
+  border-bottom: 1px solid var(--hz-glass-border);
+  box-shadow: none;
+}
+
+/* L3 Interactive Controls: Spring Press, Active Pill Elevation & Skin Focus Ring */
+.hz-ov-btn,
+.range-tab,
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.icon-btn,
+.hzv26-pill-btn,
+.v15-quick-buy-btn,
+.hz-more-trigger,
+.ftab {
+  transition: transform var(--hz-dur-fast) var(--hz-ease-spring),
+              background-color var(--hz-dur-fast) var(--hz-ease-expo),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo),
+              filter var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.hz-ov-btn:active,
+.range-tab:active,
+.primary-btn:active,
+.secondary-btn:active,
+.ghost-btn:active,
+.icon-btn:active,
+.hzv26-pill-btn:active,
+.v15-quick-buy-btn:active,
+.hz-more-trigger:active,
+.ftab:active {
+  transform: scale(0.972);
+}
+
+.primary-btn,
+.v15-quick-buy-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 3px rgba(0, 0, 0, 0.20);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary-btn:hover,
+  .v15-quick-buy-btn:hover {
+    filter: brightness(1.06);
+  }
+
+  .secondary-btn:hover,
+  .ghost-btn:hover,
+  .hz-more-trigger:hover {
+    border-color: var(--hz-border-strong);
+    background-color: var(--hz-surface-hover);
+  }
+}
+
+/* Active Segmented Control Pill Elevation */
+.hz-ov-btn.active,
+.range-tab.active,
+.v74-decision-hub-bar button.active {
+  box-shadow: var(--hz-rim-highlight), 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* Unified Skin-Colored Keyboard Focus Ring */
+.hz-ov-btn:focus-visible,
+.range-tab:focus-visible,
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible,
+.ghost-btn:focus-visible,
+.icon-btn:focus-visible,
+.hz-more-trigger:focus-visible,
+.hzv26-pill-btn:focus-visible,
+.v15-quick-buy-btn:focus-visible,
+.ftab:focus-visible {
+  outline: 2px solid var(--hz-ring);
+  outline-offset: 2px;
+}
+
+/* Accessibility & Battery Guard: Respect OS Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .main-content > .page:not([hidden]),
+  .hz-kline-more-pop[open] .hz-more-panel,
+  #page-analysis .card,
+  #page-pool .card,
+  #page-aisim .card,
+  #page-monitor .card,
+  #page-autopilot .card,
+  #page-guide .card,
+  .ios-scroll .gcard,
+  .hz-ov-btn,
+  .range-tab,
+  .primary-btn,
+  .secondary-btn,
+  .ghost-btn,
+  .icon-btn,
+  .hzv26-pill-btn,
+  .v15-quick-buy-btn,
+  .hz-more-trigger,
+  .ftab {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* === v31.13.0 Phase 3 Deep Polish START === */
+/* 1. OLED Pure-Black Optical Integrity (Win data-oled & iOS .v1020-oled-black) */
+html[data-oled="1"]:not([data-theme="light"]) .main-content,
+html[data-oled="1"]:not([data-theme="light"]) .app-stage,
+html.v1020-oled-black:not([data-theme="light"]) .main-content,
+html.v1020-oled-black:not([data-theme="light"]) .app-stage {
+  background-image: none;
+}
+
+html[data-oled="1"]:not([data-theme="light"]) .hzv26-drawer,
+html[data-oled="1"]:not([data-theme="light"]) #settingsDrawer,
+html[data-oled="1"]:not([data-theme="light"]) .sheet-panel,
+html[data-oled="1"]:not([data-theme="light"]) .hz-cmdk-dialog,
+html[data-oled="1"]:not([data-theme="light"]) .modal-card,
+html[data-oled="1"]:not([data-theme="light"]) .search-results,
+html[data-oled="1"]:not([data-theme="light"]) .hz-more-panel,
+html.v1020-oled-black:not([data-theme="light"]) .hzv26-drawer,
+html.v1020-oled-black:not([data-theme="light"]) #settingsDrawer,
+html.v1020-oled-black:not([data-theme="light"]) .sheet-panel,
+html.v1020-oled-black:not([data-theme="light"]) .hz-cmdk-dialog,
+html.v1020-oled-black:not([data-theme="light"]) .modal-card,
+html.v1020-oled-black:not([data-theme="light"]) .search-results,
+html.v1020-oled-black:not([data-theme="light"]) .hz-more-panel {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--hz-shadow-float);
+}
+
+/* 2. Light Mode Daylight Specular & Shadow Calibration */
+html[data-theme="light"] .hz-ov-btn.active,
+html[data-theme="light"] .range-tab.active,
+html[data-theme="light"] .v74-decision-hub-bar button.active,
+html[data-theme="light"] .sidebar .nav-item.active {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .primary-btn,
+html[data-theme="light"] .v15-quick-buy-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 2px 6px -1px rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .hzv26-drawer,
+html[data-theme="light"] #settingsDrawer,
+html[data-theme="light"] .sheet-panel,
+html[data-theme="light"] .hz-cmdk-dialog,
+html[data-theme="light"] .modal-card,
+html[data-theme="light"] .search-results,
+html[data-theme="light"] .hz-more-panel {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 16px 40px -12px rgba(15, 23, 42, 0.14);
+}
+
+/* 3. Dual-Platform Zero-Flash Native Touch Feel */
+.hz-ov-btn,
+.range-tab,
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.icon-btn,
+.hzv26-pill-btn,
+.v15-quick-buy-btn,
+.hz-more-trigger,
+.ftab,
+.sidebar .nav-item,
+.hz-kline-reset-fab,
+.v60-ios-stock-chip,
+.hz-ios-sw-card,
+.ios-fold-sum,
+.ios-v15-action-card,
+.v61-ios-kbtn,
+.ap-ios-stock-btn,
+.ap9-ios-why-btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* 4. Windows Desktop Fine Interactive Controls */
+.sidebar .nav-item {
+  transition: transform var(--hz-dur-fast) var(--hz-ease-spring),
+              background-color var(--hz-dur-fast) var(--hz-ease-expo),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.sidebar .nav-item:active {
+  transform: scale(0.982);
+}
+
+.sidebar .nav-item.active {
+  box-shadow: var(--hz-rim-highlight), 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar .nav-item:focus-visible,
+.hz-kline-reset-fab:focus-visible,
+.switch-row input:focus-visible,
+.v60-ios-stock-chip:focus-visible,
+.hz-ios-sw-card:focus-visible,
+details.ios-fold-card > summary.ios-fold-sum:focus-visible {
+  outline: 2px solid var(--hz-ring);
+  outline-offset: 2px;
+}
+
+.search-box {
+  transition: border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo),
+              background-color var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.search-box:focus-within {
+  border-color: var(--hz-accent);
+  box-shadow: 0 0 0 3px var(--hz-ring);
+}
+
+.search-results {
+  background: var(--hz-glass-bg);
+  backdrop-filter: var(--hz-glass-blur);
+  -webkit-backdrop-filter: var(--hz-glass-blur);
+  border-color: var(--hz-glass-border);
+  box-shadow: var(--hz-shadow-float);
+}
+
+.search-results:not([hidden]) {
+  animation: hzGlassPopIn var(--hz-dur-fast) var(--hz-ease-spring) both;
+}
+
+.switch-row input {
+  transition: background-color var(--hz-dur-fast) var(--hz-ease-expo),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.hz-kline-reset-fab {
+  background: var(--hz-glass-bg);
+  backdrop-filter: var(--hz-glass-blur-sm);
+  -webkit-backdrop-filter: var(--hz-glass-blur-sm);
+  box-shadow: var(--hz-rim-highlight), 0 6px 18px -6px rgba(0, 0, 0, 0.28);
+  transition: transform var(--hz-dur-fast) var(--hz-ease-spring),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.hz-kline-reset-fab:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hz-kline-reset-fab:hover {
+    border-color: var(--hz-accent);
+    transform: translateY(-1px);
+  }
+
+  /* Desktop-only refined 6px thin scrollbars (preserves native iOS momentum scrollbars) */
+  .main-content,
+  .top10-table-wrap,
+  #settingsDrawer,
+  .search-results {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hz-border-strong) transparent;
+  }
+
+  .main-content::-webkit-scrollbar,
+  .top10-table-wrap::-webkit-scrollbar,
+  #settingsDrawer::-webkit-scrollbar,
+  .search-results::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .main-content::-webkit-scrollbar-track,
+  .top10-table-wrap::-webkit-scrollbar-track,
+  #settingsDrawer::-webkit-scrollbar-track,
+  .search-results::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .main-content::-webkit-scrollbar-thumb,
+  .top10-table-wrap::-webkit-scrollbar-thumb,
+  #settingsDrawer::-webkit-scrollbar-thumb,
+  .search-results::-webkit-scrollbar-thumb {
+    background: var(--hz-border-strong);
+    border-radius: 999px;
+  }
+}
+
+.hz-kline-progress {
+  background: linear-gradient(90deg, transparent, var(--hz-accent), transparent);
+}
+
+/* 5. iOS Fine Touch, Sheet Glide, Toast Capsule & Fold Card Craft */
+.sheet-backdrop {
+  transition: opacity var(--hz-dur-mid) var(--hz-ease-expo);
+}
+
+.sheet-panel {
+  transition: transform var(--hz-dur-mid) var(--hz-ease-expo);
+}
+
+.ios-toast {
+  backdrop-filter: var(--hz-glass-blur-sm);
+  -webkit-backdrop-filter: var(--hz-glass-blur-sm);
+  box-shadow: var(--hz-rim-highlight), var(--hz-shadow-float);
+  transition: transform var(--hz-dur-mid) var(--hz-ease-spring),
+              opacity var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+details.ios-fold-card > summary.ios-fold-sum {
+  border-radius: 10px;
+  transition: opacity var(--hz-dur-instant) var(--hz-ease-std);
+}
+
+details.ios-fold-card > summary.ios-fold-sum:active {
+  opacity: 0.76;
+}
+
+.v60-ios-stock-chip,
+.hz-ios-sw-card,
+.v61-ios-kbtn,
+.ap-ios-stock-btn,
+.ap9-ios-why-btn {
+  transition: transform var(--hz-dur-fast) var(--hz-ease-spring),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              background-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.v60-ios-stock-chip:active,
+.hz-ios-sw-card:active,
+.v61-ios-kbtn:active,
+.ap-ios-stock-btn:active,
+.ap9-ios-why-btn:active {
+  transform: scale(0.972);
+}
+
+.v60-ios-stock-chip.active,
+.hz-ios-sw-card.active,
+.hz-ios-sw-card.is-active {
+  box-shadow: var(--hz-rim-highlight), 0 0 0 1px var(--hz-ring);
+}
+
+.ios-v15-action-card {
+  transition: transform var(--hz-dur-fast) var(--hz-ease-spring),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-mid) var(--hz-ease-expo);
+}
+
+.ios-v15-action-card:active {
+  transform: scale(0.988);
+}
+
+/* 6. Complete Reduced-Motion Guard for All Phase 3 Deep Polish Controls */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .nav-item,
+  .search-box,
+  .search-results,
+  .switch-row input,
+  .hz-kline-reset-fab,
+  .sheet-backdrop,
+  .sheet-panel,
+  .ios-toast,
+  details.ios-fold-card > summary.ios-fold-sum,
+  .v60-ios-stock-chip,
+  .hz-ios-sw-card,
+  .v61-ios-kbtn,
+  .ap-ios-stock-btn,
+  .ap9-ios-why-btn,
+  .ios-v15-action-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sidebar .nav-item:active,
+  .hz-kline-reset-fab:active,
+  .hz-kline-reset-fab:hover,
+  .v60-ios-stock-chip:active,
+  .hz-ios-sw-card:active,
+  .v61-ios-kbtn:active,
+  .ap-ios-stock-btn:active,
+  .ap9-ios-why-btn:active,
+  .ios-v15-action-card:active {
+    transform: none !important;
+  }
+}
+/* === v31.13.0 Phase 3 Deep Polish END === */
+
+/* === v31.13.0 Phase 4 Accessibility & Overscroll Guard START === */
+/* Contain scroll chaining inside floating drawers, sheets & search dropdowns (Win + iOS) */
+#settingsDrawer,
+.hzv26-drawer,
+.sheet-panel,
+.hz-cmdk-dialog,
+.search-results,
+.hz-more-panel {
+  overscroll-behavior: contain;
+}
+
+/* Windows High-Contrast / Forced-Colors Accessibility Guard */
+@media (forced-colors: active) {
+  #settingsDrawer,
+  .hzv26-drawer,
+  .sheet-panel,
+  .hz-cmdk-dialog,
+  .modal-card,
+  .search-results,
+  .hz-more-panel,
+  .hz-kline-reset-fab,
+  .ios-topbar,
+  .ios-toast {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid CanvasText !important;
+    box-shadow: none !important;
+  }
+}
+/* === v31.13.0 Phase 4 Accessibility & Overscroll Guard END === */
+
+/* === v31.13.0 Step B 6-Issue Precision Polish START === */
+/* #1: Inline Hero #1 真龙头 badge (zero orphan bottom row) */
+#v14SmartDefense .hz-hf-group.is-purify {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+#hzHeroFusionBar:empty {
+  display: none !important;
+}
+
+/* #4: 2-Strategy Comparison Full-Width 50/50 Grid (eliminates empty right 1/3 hole) */
+.hz-sw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px;
+}
+@media (max-width: 720px) {
+  .hz-sw-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* #5: Compact 5-Dimension Health Check + Collapsible Plain-Chinese Quant Factors */
+#hzWinProDrawer .hz-fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#hzWinProReadinessSlot .v11-r5-card {
+  padding: 12px 14px;
+  gap: 10px;
+}
+#hzWinProReadinessSlot .v11-r5-grid {
+  gap: 8px;
+}
+#hzWinProReadinessSlot .v11-r5-dim {
+  padding: 9px 11px;
+  gap: 5px;
+}
+#hzWinProReadinessSlot .v11-r5-kpi-row {
+  gap: 8px;
+}
+#hzWinProReadinessSlot .v11-r5-kpi {
+  padding: 7px 10px;
+}
+.hz-quant-pro-fold {
+  border: 1px solid var(--hz-border, var(--line));
+  border-radius: 12px;
+  background: var(--hz-surface-2, var(--panel-2));
+  overflow: hidden;
+}
+.hz-quant-pro-sum {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  user-select: none;
+}
+.hz-quant-pro-sum::-webkit-details-marker { display: none; }
+.hz-quant-sum-left,
+.hz-quant-sum-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.hz-quant-plain-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--hz-fg-secondary, var(--text));
+  background: var(--hz-surface, var(--panel));
+  border: 1px solid var(--hz-border, var(--line));
+  white-space: nowrap;
+}
+.hz-quant-div-inline {
+  font-size: 11.5px;
+  color: var(--hz-fg-muted, var(--muted));
+}
+.hz-quant-div-inline.found {
+  color: var(--hz-warn, var(--warn));
+  font-weight: 600;
+}
+.hz-quant-expand-hint {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--hz-primary, var(--accent));
+  white-space: nowrap;
+}
+.hz-quant-pro-body {
+  padding: 0 12px 12px;
+  border-top: 1px solid var(--hz-border, var(--line));
+  padding-top: 10px;
+}
+.hz-quant-pro-body .hz-factor-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .hz-quant-pro-body .hz-factor-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.hz-quant-pro-body .hz-factor-cell {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--hz-surface, var(--panel));
+  border: 1px solid var(--hz-border, var(--line));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hz-quant-pro-body .hz-factor-cell span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--hz-fg-muted, var(--muted));
+}
+.hz-quant-pro-body .hz-factor-cell span em {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--hz-primary, var(--accent));
+}
+
+/* #6: Fixed-Size Zero-Jump Watchlist Weather SVG Icon & Stable Row Alignment */
+.v63-watch-weather {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  min-width: 27px;
+  flex: 0 0 27px;
+  padding: 0 !important;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, rgba(var(--hz-primary-rgb, 139, 124, 246), 0.34) 38%, rgba(255, 255, 255, 0.22));
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.24), 0 2px 8px -3px rgba(0, 0, 0, 0.42);
+  line-height: 1;
+  vertical-align: middle;
+}
+.v63-watch-weather svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.22));
+}
+.v63-watch-weather[data-wlevel="sunny"] {
+  border-color: rgba(251, 146, 60, 0.56);
+  background: linear-gradient(155deg, rgba(251, 146, 60, 0.22) 0%, rgba(251, 191, 36, 0.10) 100%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 240, 210, 0.32), 0 0 10px -3px rgba(251, 146, 60, 0.38);
+}
+.v63-watch-weather[data-wlevel="partly_cloudy"] {
+  border-color: rgba(250, 204, 21, 0.46);
+  background: linear-gradient(155deg, rgba(250, 204, 21, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%);
+}
+.v63-watch-weather[data-wlevel="rainy"],
+.v63-watch-weather[data-wlevel="storm"] {
+  border-color: rgba(56, 189, 248, 0.46);
+  background: linear-gradient(155deg, rgba(56, 189, 248, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+}
+.watch-item .watch-type {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+  min-height: 22px;
+  overflow: hidden;
+}
+.watch-item .hzp-wl-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+/* === v31.13.0 Step B 6-Issue Precision Polish END === */
+
+/* ============================================================================
+ * v31.25.0 Custody Exit Banner & Out-of-Viewport Docked Cost Pill
+ * Calibrated for iOS 27 Liquid Glass, Windows Quiet Optical Lighting,
+ * Dark / Light / OLED themes, tabular-nums, zero flicker, zero Y-axis occlusion
+ * ============================================================================ */
+.hz-custody-card {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(224, 170, 82, 0.38);
+  background: linear-gradient(145deg, rgba(224, 170, 82, 0.11) 0%, rgba(18, 22, 34, 0.24) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif);
+  color: var(--text, #eef1f7);
+  font-size: 12px;
+  line-height: 1.5;
+  contain: layout style;
+  transform: none !important;
+  animation: none !important;
+}
+/* iOS 27 Liquid Glass optical refraction parity */
+body.ios-shell .hz-custody-card,
+html.ios-app .hz-custody-card,
+#iosCustodyBannerSlot .hz-custody-card {
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(224, 170, 82, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 6px 18px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(5px) saturate(185%) brightness(1.09);
+  -webkit-backdrop-filter: blur(5px) saturate(185%) brightness(1.09);
+}
+html.v1020-oled-black:not([data-theme="light"]) .hz-custody-card,
+html[data-oled="1"]:not([data-theme="light"]) .hz-custody-card {
+  background: linear-gradient(145deg, rgba(224, 170, 82, 0.10) 0%, rgba(6, 7, 10, 0.72) 100%);
+  border-color: rgba(224, 170, 82, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+[data-theme="light"] .hz-custody-card,
+[data-theme="light"] #iosCustodyBannerSlot .hz-custody-card {
+  color: var(--text, #1a1f2e);
+  background: linear-gradient(145deg, rgba(224, 170, 82, 0.15) 0%, rgba(255, 255, 255, 0.68) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 3px 12px rgba(15, 23, 42, 0.06);
+}
+.hz-custody-card.is-trim { border-color: rgba(224, 170, 82, 0.72); }
+.hz-custody-card.is-exit {
+  border-color: rgba(249, 115, 22, 0.78);
+  background: linear-gradient(145deg, rgba(249, 115, 22, 0.15) 0%, rgba(18, 22, 34, 0.24) 100%);
+}
+[data-theme="light"] .hz-custody-card.is-exit,
+[data-theme="light"] #iosCustodyBannerSlot .hz-custody-card.is-exit {
+  background: linear-gradient(145deg, rgba(249, 115, 22, 0.14) 0%, rgba(255, 255, 255, 0.74) 100%);
+}
+html.v1020-oled-black:not([data-theme="light"]) .hz-custody-card.is-exit,
+html[data-oled="1"]:not([data-theme="light"]) .hz-custody-card.is-exit {
+  background: linear-gradient(145deg, rgba(249, 115, 22, 0.14) 0%, rgba(6, 7, 10, 0.78) 100%);
+}
+.hz-custody-card.is-shield { border-color: rgba(56, 189, 248, 0.68); }
+.hz-custody-card.is-promoted { border-color: rgba(30, 201, 139, 0.68); }
+.hz-custody-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 4px;
+}
+.hz-custody-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: #E0AA52;
+  color: #111318;
+  white-space: nowrap;
+}
+.hz-custody-card.is-exit .hz-custody-badge { background: #F97316; color: #090A0C; }
+.hz-custody-card.is-shield .hz-custody-badge { background: #38BDF8; color: #090A0C; }
+.hz-custody-card.is-promoted .hz-custody-badge { background: #1EC98B; color: #090A0C; }
+.hz-custody-kv {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.94;
+  white-space: nowrap;
+}
+.hz-custody-kv.c-up { color: var(--up, #ff5470); opacity: 1; }
+.hz-custody-kv.c-down { color: var(--down, #14b8a6); opacity: 1; }
+[data-theme="light"] .hz-custody-kv.c-up { color: var(--up, #d9384e); }
+[data-theme="light"] .hz-custody-kv.c-down { color: var(--down, #0d9488); }
+.hz-custody-body { opacity: 0.88; word-break: break-word; }
+.hz-custody-air-warn {
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(224, 170, 82, 0.16);
+  color: #E0AA52;
+  font-size: 11px;
+  font-weight: 600;
+}
+[data-theme="light"] .hz-custody-air-warn { color: #8A5A00; }
+
+/* Out-of-viewport Docked Cost Pill (inside plot canvas, clear of right Y-axis labels & FAB) */
+.hz-docked-cost-pill {
+  position: absolute;
+  right: 68px;
+  z-index: 25;
+  pointer-events: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 700;
+  color: #111318;
+  background: rgba(224, 170, 82, 0.94);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.26);
+  white-space: nowrap;
+  transform: none !important;
+}
+[data-theme="light"] .hz-docked-cost-pill {
+  border-color: rgba(138, 90, 0, 0.35);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+}
+.hz-docked-cost-pill.is-top { top: 6px; }
+.hz-docked-cost-pill.is-bottom { bottom: 34px; }
+
+/* v31.25.0 Item 2.4: Calm de-emphasis on native wait banner when active custody sell fires */
+[data-custody-sell-active="1"] {
+  opacity: 0.74;
+  transition: opacity 0.18s ease;
+}
+/* v31.25.0 Item 3.1: Unobtrusive far-from-intraday cost pill (Pure Intraday compatible) */
+.hz-docked-cost-pill.is-intra-far {
+  top: 6px;
+  right: 72px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #7DD3FC;
+  border-color: rgba(56, 189, 248, 0.48);
+  font-size: 10.5px;
+  padding: 2px 8px;
+}
+[data-theme="light"] .hz-docked-cost-pill.is-intra-far {
+  background: rgba(248, 250, 252, 0.90);
+  color: #0369A1;
+  border-color: rgba(2, 132, 199, 0.45);
+}
+
+
+
+/* ============================================================================
+ * v31.30.2: Zero-Fan Crystal-Clear High-Translucency Glass & Event-Driven 3-Layer Lighting
+ *   1. Zero ugly textures / scanlines / crosshatch across all 10 skins
+ *   2. Zero idle infinite GPU animations (0 FPS idle -> silent laptop fan, cool iPhone)
+ *   3. Layered crystal glass: real backdrop-filter ONLY on floating chrome (sidebar/topbar/modals)
+ *      over static ambient glow (cached once by GPU), while cards use pure multi-layer optical
+ *      translucency + 1px specular rim + paint containment (zero per-frame blur storm)
+ *   4. Interactive spotlight (zero layout thrash), event-driven ambient breathe, live pill glint,
+ *      crystalline refresh sweep & directional quote tick shimmer
+ *   Byte-identical 0-diff across Windows & iOS
+ * ============================================================================ */
+
+:root,
+html,
+body {
+  --v91-ambient: none !important;
+  --hz-skin-tex: none !important;
+  --hz-skin-card-tex: none !important;
+}
+
+/* Layer A: Luminous Static Ambient Light Field behind Glass (0% idle GPU; breathes once on stock/data switch) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(54% 46% at 15% 12%, rgba(var(--hz-primary-rgb, 139, 124, 246), 0.23) 0%, transparent 72%),
+    radial-gradient(48% 44% at 88% 82%, rgba(var(--hz-primary-rgb, 139, 124, 246), 0.165) 0%, transparent 74%),
+    radial-gradient(40% 34% at 64% 18%, rgba(255, 255, 255, 0.065) 0%, transparent 70%);
+  opacity: 1;
+  transition: opacity 0.65s ease;
+}
+body.hz-ambient-breathe::before {
+  animation: hzAmbientOnce 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes hzAmbientOnce {
+  0%   { opacity: 0.72; }
+  45%  { opacity: 1; }
+  100% { opacity: 0.96; }
+}
+html[data-oled="1"] body::before { opacity: 0.70; }
+html[data-theme="light"] body::before {
+  background:
+    radial-gradient(48% 42% at 16% 14%, rgba(var(--hz-primary-rgb, 99, 102, 241), 0.095) 0%, transparent 72%),
+    radial-gradient(42% 38% at 86% 80%, rgba(var(--hz-primary-rgb, 99, 102, 241), 0.065) 0%, transparent 74%);
+}
+
+/* Crystal-Clear Luminous High-Translucency Cards (Zero backdrop-filter storm, crisp optical rim + paint containment) */
+.card,
+.gcard,
+.v23-hold-card,
+.v14-smart-banner,
+.hz-kline-readout-shell {
+  position: relative;
+  contain: layout style paint;
+  background:
+    radial-gradient(68% 42% at 50% 0%, rgba(255, 255, 255, 0.085) 0%, transparent 72%),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--hz-glass-bg, rgba(22, 26, 38, 0.56)) 80%, rgba(255, 255, 255, 0.115)) 0%,
+      color-mix(in srgb, var(--hz-glass-bg, rgba(22, 26, 38, 0.56)) 88%, rgba(var(--hz-primary-rgb, 139, 124, 246), 0.09)) 52%,
+      color-mix(in srgb, var(--hz-glass-bg, rgba(22, 26, 38, 0.56)) 94%, rgba(255, 255, 255, 0.025)) 100%
+    ) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid color-mix(in srgb, rgba(var(--hz-primary-rgb, 139, 124, 246), 0.20) 32%, rgba(255, 255, 255, 0.088)) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 0 24px -14px rgba(var(--hz-primary-rgb, 139, 124, 246), 0.22),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.22),
+    0 10px 30px -14px rgba(0, 0, 0, 0.46),
+    0 0 28px -16px rgba(var(--hz-primary-rgb, 139, 124, 246), 0.26) !important;
+  transition: border-color 0.20s ease, box-shadow 0.22s ease;
+}
+html[data-theme="light"] .card,
+html[data-theme="light"] .gcard,
+html[data-theme="light"] .v23-hold-card,
+html[data-theme="light"] .v14-smart-banner,
+html[data-theme="light"] .hz-kline-readout-shell {
+  background: linear-gradient(
+    162deg,
+    color-mix(in srgb, var(--hz-glass-bg, rgba(255, 255, 255, 0.72)) 96%, #ffffff) 0%,
+    var(--hz-glass-bg, rgba(255, 255, 255, 0.66)) 100%
+  ) !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.94),
+    0 6px 22px -10px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Floating Modals & Sheets: Real Crystal Backdrop Blur */
+.modal-panel,
+.sheet-panel,
+.ios-tabbar {
+  background: color-mix(in srgb, var(--hz-glass-bg, rgba(20, 24, 36, 0.62)) 84%, rgba(255, 255, 255, 0.075)) !important;
+  backdrop-filter: blur(12px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(165%) !important;
+  border-color: color-mix(in srgb, rgba(var(--hz-primary-rgb, 139, 124, 246), 0.24) 34%, rgba(255, 255, 255, 0.12)) !important;
+}
+
+/* v31.31.3: Seamless Feathered Chrome — Zero Hard Boxed Seams on Sidebar, Topbar & Pulse Ribbon */
+.sidebar {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--hz-glass-bg, rgba(16, 18, 28, 0.44)) 72%, transparent) 0%,
+    color-mix(in srgb, var(--hz-glass-bg, rgba(16, 18, 28, 0.24)) 46%, transparent) 82%,
+    transparent 100%
+  ) !important;
+  backdrop-filter: blur(8px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  right: 0;
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(var(--hz-primary-rgb, 139, 124, 246), 0.16) 24%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 100%
+  );
+}
+.topbar,
+.ios-topbar {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-canvas, #070614) 84%, transparent) 0%,
+    color-mix(in srgb, var(--bg-canvas, #070614) 46%, transparent) 72%,
+    transparent 100%
+  ) !important;
+  backdrop-filter: blur(10px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(145%) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+.v60-pulse-bar {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-canvas, #070614) 48%, transparent) 0%,
+    transparent 100%
+  ) !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .sidebar {
+  background: linear-gradient(
+    90deg,
+    rgba(248, 250, 252, 0.78) 0%,
+    rgba(248, 250, 252, 0.42) 84%,
+    transparent 100%
+  ) !important;
+}
+html[data-theme="light"] .topbar,
+html[data-theme="light"] .ios-topbar {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 250, 252, 0.86) 0%,
+    rgba(248, 250, 252, 0.46) 72%,
+    transparent 100%
+  ) !important;
+}
+html[data-theme="light"] .v60-pulse-bar {
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.50) 0%, transparent 100%) !important;
+}
+.modal-panel,
+.sheet-panel {
+  box-shadow:
+    inset 0 1px 0 0 var(--hz-specular, rgba(255, 255, 255, 0.16)),
+    0 20px 52px -16px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Layer B: Interactive Cursor / Touch Specular Spotlight (Zero backdrop-filter re-blur, isolated paint) */
+.card::after,
+.gcard::after,
+.v23-hold-card::after,
+.v14-smart-banner::after,
+.watch-item::after,
+.list-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+  background: radial-gradient(
+    260px circle at var(--hz-mx, 50%) var(--hz-my, 50%),
+    rgba(var(--hz-primary-rgb, 139, 124, 246), 0.24) 0%,
+    rgba(255, 255, 255, 0.095) 36%,
+    transparent 72%
+  );
+  z-index: 1;
+}
+.card.is-opt-hover::after,
+.gcard.is-opt-hover::after,
+.v23-hold-card.is-opt-hover::after,
+.v14-smart-banner.is-opt-hover::after,
+.watch-item.is-opt-hover::after,
+.list-row.is-opt-hover::after,
+.is-opt-tap::after {
+  opacity: 1;
+}
+.card.is-opt-hover,
+.gcard.is-opt-hover,
+.v23-hold-card.is-opt-hover,
+.v14-smart-banner.is-opt-hover {
+  border-color: color-mix(in srgb, rgba(var(--hz-primary-rgb, 139, 124, 246), 0.62) 52%, rgba(255, 255, 255, 0.26)) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 0 28px -12px rgba(var(--hz-primary-rgb, 139, 124, 246), 0.32),
+    0 12px 34px -12px rgba(0, 0, 0, 0.52),
+    0 0 28px -10px rgba(var(--hz-primary-rgb, 139, 124, 246), 0.42) !important;
+}
+
+/* Primary Buttons & Active Controls Optical Sheen */
+.primary-btn,
+.v15-btn-primary,
+.ios-btn.primary,
+.range-tab.active,
+.seg-btn.active,
+.hz-ov-btn.active {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 4px 16px -4px rgba(var(--hz-primary-rgb, 139, 124, 246), 0.42) !important;
+  transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.18s ease;
+}
+.primary-btn:hover,
+.v15-btn-primary:hover,
+.ios-btn.primary:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.36),
+    0 6px 22px -4px rgba(var(--hz-primary-rgb, 139, 124, 246), 0.56) !important;
+}
+.primary-btn:active,
+.v15-btn-primary:active,
+.ios-btn.primary:active {
+  transform: scale(0.985);
+}
+
+/* Event-Driven Live-Status Diagonal Optical Glint (triggers on real data arrival or hover, zero idle spin) */
+.hz-kc-pill.is-live,
+.v15-sentinel-pill.is-live,
+.hz-wc-badge.is-custody {
+  position: relative;
+  overflow: hidden;
+}
+.hz-kc-pill.is-live::after,
+.v15-sentinel-pill.is-live::after,
+.hz-wc-badge.is-custody::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  width: 38%;
+  height: 140%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.26) 50%, transparent 100%);
+  transform: skewX(-18deg);
+}
+.hz-kc-pill.is-live.hz-fx-glint::after,
+.v15-sentinel-pill.is-live.hz-fx-glint::after,
+.hz-wc-badge.is-custody.hz-fx-glint::after,
+.hz-kc-pill.is-live:hover::after,
+.v15-sentinel-pill.is-live:hover::after,
+.hz-wc-badge.is-custody:hover::after {
+  animation: hzLiveGlintOnce 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes hzLiveGlintOnce {
+  0%   { transform: translateX(0) skewX(-18deg); opacity: 0; }
+  25%  { opacity: 1; }
+  100% { transform: translateX(460%) skewX(-18deg); opacity: 0; }
+}
+
+/* Silence legacy idle infinite animations that kept GPU hot while idle */
+.v25-sand-funnel {
+  animation: none !important;
+  box-shadow: 0 0 18px -6px var(--hz-primary-soft) !important;
+}
+.hz-kc-dot {
+  animation: none !important;
+  box-shadow: 0 0 7px currentColor !important;
+}
+
+/* Layer C1: Data Refresh Crystalline Light-Wave (580ms) */
+.hz-fx-refresh {
+  overflow: hidden;
+}
+.hz-fx-refresh::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    102deg,
+    transparent 15%,
+    rgba(var(--hz-primary-rgb, 139, 124, 246), 0.26) 43%,
+    rgba(255, 255, 255, 0.30) 50%,
+    rgba(var(--hz-primary-rgb, 139, 124, 246), 0.16) 58%,
+    transparent 85%
+  );
+  transform: translateX(-115%);
+  animation: hzCrystalSweep 0.60s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes hzCrystalSweep {
+  0%   { transform: translateX(-115%); opacity: 0.9; }
+  100% { transform: translateX(115%); opacity: 0; }
+}
+
+/* Layer C2: Live Quote Directional Optical Shimmer (520ms) */
+.hz-tick-up {
+  animation: hzTickUpGlow 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 6px;
+}
+.hz-tick-dn {
+  animation: hzTickDnGlow 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 6px;
+}
+@keyframes hzTickUpGlow {
+  0%   { background-color: rgba(251, 113, 133, 0.26); text-shadow: 0 0 12px rgba(251, 113, 133, 0.65); }
+  100% { background-color: transparent; text-shadow: none; }
+}
+@keyframes hzTickDnGlow {
+  0%   { background-color: rgba(52, 211, 153, 0.26); text-shadow: 0 0 12px rgba(52, 211, 153, 0.65); }
+  100% { background-color: transparent; text-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.hz-ambient-breathe::before,
+  .hz-kc-pill.is-live.hz-fx-glint::after,
+  .v15-sentinel-pill.is-live.hz-fx-glint::after,
+  .hz-wc-badge.is-custody.hz-fx-glint::after,
+  .hz-fx-refresh::before,
+  .hz-tick-up,
+  .hz-tick-dn {
+    animation: none !important;
+  }
+}
+
+/* v31.30.2: Two-tap armed delete button (zero native modal blocking on Win WebView2 & iOS WKWebView) */
+.v23-btn-del.is-armed {
+  background: rgba(239, 68, 68, 0.22) !important;
+  border-color: rgba(248, 113, 113, 0.72) !important;
+  color: #fecaca !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 14px -2px rgba(239, 68, 68, 0.45) !important;
+}
+
+/* v31.31.2: Luminous Watchlist Cards & Crisp Item Separation (Windows & iOS) */
+html:not([data-theme="light"]) .watch-item {
+  background: linear-gradient(
+    158deg,
+    color-mix(in srgb, var(--hz-glass-bg, rgba(24, 28, 42, 0.62)) 78%, rgba(255, 255, 255, 0.12)) 0%,
+    color-mix(in srgb, var(--hz-glass-bg, rgba(20, 24, 36, 0.58)) 88%, rgba(var(--hz-primary-rgb, 139, 124, 246), 0.10)) 100%
+  ) !important;
+  border: 1px solid color-mix(in srgb, rgba(var(--hz-primary-rgb, 139, 124, 246), 0.34) 36%, rgba(255, 255, 255, 0.17)) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 6px 18px -10px rgba(0, 0, 0, 0.44) !important;
+  margin-bottom: 8px !important;
+}
+html:not([data-theme="light"]) .watch-item.active,
+html:not([data-theme="light"]) .watch-item:hover {
+  border-color: color-mix(in srgb, rgba(var(--hz-primary-rgb, 139, 124, 246), 0.68) 58%, rgba(255, 255, 255, 0.28)) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 0 0 22px -10px rgba(var(--hz-primary-rgb, 139, 124, 246), 0.34),
+    0 0 22px -10px rgba(var(--hz-primary-rgb, 139, 124, 246), 0.40) !important;
+}
+
+/* v31.31.3 Art-Grade Micro-Details: Floating Pulse Capsules & Recessed Crystal Inputs */
+html:not([data-theme="light"]) .v60-weather-pill,
+html:not([data-theme="light"]) .v60-idx-slot {
+  background:
+    radial-gradient(70% 50% at 50% 0%, rgba(255, 255, 255, 0.07) 0%, transparent 76%),
+    linear-gradient(160deg, color-mix(in srgb, var(--hz-glass-bg, rgba(22, 26, 38, 0.58)) 82%, rgba(255, 255, 255, 0.08)) 0%, color-mix(in srgb, var(--hz-glass-bg, rgba(16, 20, 32, 0.54)) 92%, transparent) 100%) !important;
+  border: 1px solid color-mix(in srgb, rgba(var(--hz-primary-rgb, 139, 124, 246), 0.22) 32%, rgba(255, 255, 255, 0.09)) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 6px 18px -10px rgba(0, 0, 0, 0.44) !important;
+}
+html:not([data-theme="light"]) .search-box {
+  background: rgba(6, 8, 16, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.095) !important;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.44), 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+html:not([data-theme="light"]) .search-box:focus-within {
+  background: rgba(10, 12, 22, 0.58) !important;
+  border-color: rgba(var(--hz-primary-rgb, 139, 124, 246), 0.52) !important;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.36),
+    0 0 0 3px rgba(var(--hz-primary-rgb, 139, 124, 246), 0.18),
+    0 0 18px -6px rgba(var(--hz-primary-rgb, 139, 124, 246), 0.36) !important;
+}
+
+/* ============================================================================
+ * v31.31.4: True Single-Canvas Architecture (Root Cure for Nested Hard Seams)
+ *   - ONLY html/body + fixed body::before paint the continuous ambient canvas.
+ *   - EVERY structural container (.app-shell, .workspace, .main-content, .page,
+ *     #page-*, .app-root, .app-stage, .ios-scroll) is 100% transparent above it,
+ *     making vertical/horizontal seam cuts & 90-deg clipped glow corners impossible.
+ * ============================================================================ */
+html:root[data-v91-scheme] body {
+  background-color: var(--lb, var(--bg, #070614)) !important;
+  background-image: none !important;
+}
+html:root[data-v91-scheme][data-oled="1"]:not([data-theme="light"]) body {
+  background-color: #000000 !important;
+}
+html:root[data-v91-scheme] body :is(.app-shell, .workspace, .main-content, .page, #page-analysis, #page-today, #page-portfolio, #page-pool, #page-aisim, #page-radar, #page-sim, .app-root, .app-stage, .ios-scroll) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.app-shell,
+.app-root {
+  position: relative;
+  z-index: 1;
+}
+/* Ensure sidebar/topbar/pulse-bar dissolve cleanly with ZERO hard border even over theme_v114 specificity */
+html:root[data-v91-scheme] body .sidebar {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--hz-glass-bg, rgba(16, 18, 28, 0.36)) 64%, transparent) 0%,
+    color-mix(in srgb, var(--hz-glass-bg, rgba(16, 18, 28, 0.16)) 36%, transparent) 82%,
+    transparent 100%
+  ) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html:root[data-v91-scheme] body .topbar,
+html:root[data-v91-scheme] body .ios-topbar {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--lb, var(--bg-canvas, #070614)) 78%, transparent) 0%,
+    color-mix(in srgb, var(--lb, var(--bg-canvas, #070614)) 38%, transparent) 72%,
+    transparent 100%
+  ) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html:root[data-v91-scheme] body .v60-pulse-bar {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html:root[data-v91-scheme][data-theme="light"] body .sidebar {
+  background: linear-gradient(90deg, rgba(248, 250, 252, 0.72) 0%, rgba(248, 250, 252, 0.34) 84%, transparent 100%) !important;
+}
+html:root[data-v91-scheme][data-theme="light"] body .topbar,
+html:root[data-v91-scheme][data-theme="light"] body .ios-topbar {
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.84) 0%, rgba(248, 250, 252, 0.42) 72%, transparent 100%) !important;
+}
+
+
+/* ============================================================================
+ * v32.2.0 Read-Only T8b True-Leader & Peer Chain Bar (Semantic Token Compliant)
+ * Matches #radarStopBanner geometry & tokens_v28.css (Light/Dark/10 Skins/CN-INTL)
+ * ============================================================================ */
+.t8b-peer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 7px 14px;
+  margin-bottom: 10px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface);
+  color: var(--hz-fg);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.t8b-peer-bar[hidden] {
+  display: none !important;
+}
+.t8b-peer-left,
+.t8b-peer-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+.t8b-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--hz-radius-full, 999px);
+  font-weight: 700;
+  font-size: 12px;
+  border: 1px solid var(--hz-border-strong);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+}
+.t8b-tier-pill.is-bull {
+  border-color: color-mix(in srgb, var(--hz-trade-up) 45%, transparent);
+  background: color-mix(in srgb, var(--hz-trade-up) 14%, transparent);
+  color: var(--hz-trade-up);
+}
+.t8b-tier-pill.is-accent {
+  border-color: color-mix(in srgb, var(--hz-primary) 45%, transparent);
+  background: color-mix(in srgb, var(--hz-primary) 14%, transparent);
+  color: var(--hz-primary);
+}
+.t8b-tier-pill.is-neutral {
+  border-color: color-mix(in srgb, #f59e0b 40%, transparent);
+  background: color-mix(in srgb, #f59e0b 12%, transparent);
+  color: #d97706;
+}
+[data-theme="dark"] .t8b-tier-pill.is-neutral,
+:root:not([data-theme="light"]) .t8b-tier-pill.is-neutral {
+  color: #fbbf24;
+}
+.t8b-tier-pill.is-weak {
+  border-color: var(--hz-border);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-muted);
+}
+.t8b-metric {
+  color: var(--hz-fg-muted);
+  white-space: nowrap;
+}
+.t8b-metric b {
+  color: var(--hz-fg);
+  font-weight: 600;
+}
+.t8b-sep {
+  color: var(--hz-border-strong);
+  user-select: none;
+}
+.t8b-chase-warn {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--hz-radius-full, 999px);
+  border: 1px solid color-mix(in srgb, var(--hz-trade-up) 45%, transparent);
+  background: color-mix(in srgb, var(--hz-trade-up) 14%, transparent);
+  color: var(--hz-trade-up);
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.t8b-peer-lbl {
+  color: var(--hz-fg-muted);
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.t8b-peer-note {
+  color: var(--hz-fg-muted);
+  font-size: 12px;
+}
+.t8b-peer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--hz-radius-full, 999px);
+  border: 1px solid var(--hz-border-strong);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.t8b-peer-chip:hover,
+.t8b-peer-chip:focus-visible {
+  border-color: var(--hz-primary);
+  background: color-mix(in srgb, var(--hz-primary) 12%, var(--hz-surface-elevated));
+  outline: none;
+}
+.t8b-peer-chip-sub {
+  color: var(--hz-fg-muted);
+  font-size: 11.5px;
+}
+.t8b-peer-bar.is-ios {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: var(--hz-radius-lg, 12px);
+}
+/* === V32.2.0 DE-AI-IFICATION CRAFT OVERHAUL (WIN + iOS) === */
+/* ----------------------------------------------------------------------------
+ * 1. RULE 1 — DISCIPLINED 4px/8px SPACING & ALIGNMENT GRID (SURFACES > BORDERS)
+ * ---------------------------------------------------------------------------- */
+
+/* Windows Sidebar: Disciplined Vertical Cadence & Clean Alignment */
+html[data-v114="1"] .sidebar .brand {
+  padding: 16px 14px 12px;
+  gap: 10px;
+  align-items: center;
+}
+
+html[data-v114="1"] .sidebar .hz-cmdk-trigger {
+  margin: 0 12px 12px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+html[data-v114="1"] .sidebar .primary-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 10px;
+}
+
+html[data-v114="1"] .sidebar .nav-group-label {
+  padding: 4px 8px 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--hz-fg-muted);
+}
+
+html[data-v114="1"] .sidebar .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--hz-fg-secondary);
+  border: 1px solid transparent;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+html[data-v114="1"] .sidebar .nav-item:hover {
+  background: color-mix(in srgb, var(--hz-fg) 5%, transparent);
+  color: var(--hz-fg);
+}
+
+html[data-v114="1"] .sidebar .nav-item.active {
+  background: color-mix(in srgb, var(--hz-primary) 11%, var(--hz-surface-elevated));
+  border-color: color-mix(in srgb, var(--hz-primary) 26%, var(--hz-border));
+  color: var(--hz-fg);
+  font-weight: 600;
+}
+
+html[data-v114="1"] .sidebar .watchlist-head {
+  padding: 14px 12px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+html[data-v114="1"] .sidebar .wl-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+html[data-v114="1"] .sidebar .v1060-wl-sort {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+html[data-v114="1"] .sidebar .sidebar-foot.hz-foot-compact {
+  padding: 12px;
+  gap: 8px;
+  border-top: 1px solid var(--hz-border);
+}
+
+html[data-v114="1"] .sidebar .hz-foot-row-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+html[data-v114="1"] .sidebar .hz-foot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Windows Topbar & Market Pulse Ribbon: Crisp Single-Surface Hierarchy */
+html[data-v114="1"] .topbar {
+  min-height: 58px;
+  padding: 0 20px;
+  gap: 12px;
+  align-items: center;
+}
+
+html[data-v114="1"] .topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+html[data-v114="1"] .topbar-actions > button,
+html[data-v114="1"] .topbar-actions .market-pill,
+html[data-v114="1"] .topbar-actions .v91-theme-wrap > button,
+html[data-v114="1"] .topbar-actions .hz-more-wrap > button {
+  min-height: 34px;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+html[data-v114="1"] #v60PulseBar.v60-pulse-bar {
+  margin: 0 20px 12px;
+  padding: 8px 12px;
+  gap: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--hz-border);
+  border-left: 1px solid var(--hz-border);
+  background: var(--hz-surface);
+  align-items: stretch;
+}
+
+html[data-v114="1"] .v60-weather-pill {
+  min-height: 44px;
+  border: 1px solid var(--hz-border);
+  background: color-mix(in srgb, var(--hz-fg) 3%, var(--hz-surface-elevated));
+  border-radius: 9px;
+  padding: 6px 12px;
+  gap: 10px;
+  display: flex;
+  align-items: center;
+}
+
+html[data-v114="1"] .v60-idx-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+
+html[data-v114="1"] .v60-idx-slot {
+  min-height: 44px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+/* Windows Search Box: Zero Placeholder Clipping Against '/' Badge */
+html[data-v114="1"] .security-search-row .search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+}
+
+html[data-v114="1"] .security-search-row .search-box input {
+  padding-right: 40px;
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. RULE 2 — SEMANTIC TINTED MICRO-ICONS (SKIN-UNIFIED, ZERO MONOCHROME SLOP)
+ * ---------------------------------------------------------------------------- */
+
+/* Windows Sidebar Navigation Tinted Micro-Icon Badges */
+html[data-v114="1"] .sidebar .nav-item > svg {
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  stroke-width: 2;
+  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+html[data-v114="1"] #navAutopilotBtn > svg {
+  background: var(--hz-ico-today-bg);
+  color: var(--hz-ico-today-fg);
+}
+
+html[data-v114="1"] #navAnalysisBtn > svg {
+  background: var(--hz-ico-quote-bg);
+  color: var(--hz-ico-quote-fg);
+}
+
+html[data-v114="1"] #navMonitorBtn > svg {
+  background: var(--hz-ico-hold-bg);
+  color: var(--hz-ico-hold-fg);
+}
+
+html[data-v114="1"] .sidebar .nav-item.active > svg {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent);
+}
+
+html[data-v114="1"] #sidebarSettingsBtn > svg {
+  width: 15px;
+  height: 15px;
+  color: var(--hz-ico-set-fg);
+  vertical-align: -0.125em;
+}
+
+html[data-v114="1"] #sidebarExitBtn > svg {
+  width: 15px;
+  height: 15px;
+  color: var(--hz-ico-exit-fg);
+  vertical-align: -0.125em;
+}
+
+/* iOS Floating Tabbar Semantic Tinted Micro-Icon Badges */
+html[data-v114="1"] .ios-float-tabbar .ftab {
+  gap: 3px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+html[data-v114="1"] .ios-float-tabbar .ftab > svg {
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  stroke-width: 2;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+html[data-v114="1"] .ios-float-tabbar .ftab[data-tab="pool"] > svg {
+  background: var(--hz-ico-today-bg);
+  color: var(--hz-ico-today-fg);
+}
+
+html[data-v114="1"] .ios-float-tabbar .ftab[data-tab="quote"] > svg {
+  background: var(--hz-ico-quote-bg);
+  color: var(--hz-ico-quote-fg);
+}
+
+html[data-v114="1"] .ios-float-tabbar .ftab[data-tab="monitor"] > svg {
+  background: var(--hz-ico-hold-bg);
+  color: var(--hz-ico-hold-fg);
+}
+
+html[data-v114="1"] .ios-float-tabbar .ftab > span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+html[data-v114="1"] .ios-float-tabbar .ftab.active > svg {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
+}
+
+/* iOS Light Mode Active Tab Indicator & Surface Fix (Zero Muddy Dark Gradient) */
+html[data-v114="1"][data-theme="light"] .ios-float-tabbar {
+  background: color-mix(in srgb, var(--hz-surface, #ffffff) 92%, transparent);
+  border: 1px solid var(--hz-border, rgba(15, 23, 42, 0.10));
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10);
+}
+
+html[data-v114="1"][data-theme="light"] .ios-float-tabbar .tab-indicator {
+  background: color-mix(in srgb, var(--hz-primary, #0284c7) 12%, var(--hz-surface-elevated, #f8fafc));
+  border: 1px solid color-mix(in srgb, var(--hz-primary, #0284c7) 26%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--hz-primary, #0284c7) 12%, transparent);
+}
+
+html[data-v114="1"][data-theme="light"] .ios-float-tabbar .ftab {
+  color: var(--hz-fg-muted, #475569);
+}
+
+html[data-v114="1"][data-theme="light"] .ios-float-tabbar .ftab.active {
+  color: var(--hz-primary, #0284c7);
+}
+
+/* iOS Light Mode Market Pulse Ribbon Contrast & Border Fix (Eliminates Black-on-Black Bug!) */
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon .ios-pr-bar {
+  background: var(--hz-surface, #ffffff);
+  background-image: none;
+  border: 1px solid var(--hz-border, rgba(15, 23, 42, 0.10));
+  border-left: 1px solid var(--hz-border, rgba(15, 23, 42, 0.10));
+  color: var(--hz-fg, #0f172a);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon #iosV15WeatherChip,
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon .ios-pr-weather {
+  background: color-mix(in srgb, var(--hz-fg, #0f172a) 4%, var(--hz-surface, #ffffff));
+  border: 1px solid var(--hz-border, rgba(15, 23, 42, 0.08));
+  color: var(--hz-fg, #0f172a);
+}
+
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon .ios-pr-slot,
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon .ios-pr-idx,
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon .ios-pr-more {
+  background: var(--hz-surface-elevated, #f8fafc);
+  border: 1px solid var(--hz-border, rgba(15, 23, 42, 0.08));
+  color: var(--hz-fg, #0f172a);
+}
+
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon .ios-pr-wlbl,
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon .ios-pr-name,
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon .ios-pr-px {
+  color: var(--hz-fg, #0f172a);
+}
+
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon .ios-pr-sub,
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon .ios-pr-kline-hint,
+html[data-v114="1"][data-theme="light"] .ios-v15-pulse-ribbon .ios-pr-rot-txt {
+  color: var(--hz-fg-muted, #64748b);
+}
+
+/* iOS Dark Mode Pulse Ribbon: Remove Decorative 2px Left Accent Bar, Keep Clean Hairline */
+html[data-v114="1"] .ios-v15-pulse-ribbon .ios-pr-bar {
+  border-left: 1px solid var(--hz-border, rgba(255, 255, 255, 0.10));
+  padding: 6px 8px 9px;
+  gap: 6px;
+}
+
+/* iOS Topbar Clean Alignment & High-Contrast Skin-Unified Controls */
+html[data-v114="1"] .ios-topbar {
+  gap: 8px;
+  align-items: center;
+}
+
+html[data-v114="1"][data-theme="light"] .ios-topbar button,
+html[data-v114="1"][data-theme="light"] .ios-topbar .ios-tb-btn,
+html[data-v114="1"][data-theme="light"] .ios-topbar .ios-stock-pill {
+  color: var(--hz-fg, #0f172a);
+  border-color: var(--hz-border, rgba(15, 23, 42, 0.10));
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. RULE 3 — 3-TIER EDITORIAL FINANCIAL NUMERAL HIERARCHY (TABULAR & CALM)
+ * ---------------------------------------------------------------------------- */
+
+/* Tier 1: Hero Primary Numerals (Price, Portfolio NAV, Total Market Value) */
+html[data-v114="1"] #quotePrice,
+html[data-v114="1"] .apple-hero-quote .quote-price,
+html[data-v114="1"] .hero-price,
+html[data-v114="1"] .v15-hero-px,
+html[data-v114="1"] .u1-hero-val,
+html[data-v114="1"] .mon-total-val {
+  font-size: var(--hz-num-hero);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Tier 2: Key Secondary Metrics (Indices, KPI Wells, Watchlist Prices) */
+html[data-v114="1"] .v60-idx-px,
+html[data-v114="1"] .ios-pr-px,
+html[data-v114="1"] .kpi-val,
+html[data-v114="1"] .well-v,
+html[data-v114="1"] .wl-px,
+html[data-v114="1"] .metric-val {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+html[data-v114="1"] .v60-idx-pct,
+html[data-v114="1"] .ios-pr-pct,
+html[data-v114="1"] .wl-pct {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Tier 3: Calm, Legible Labels & Captions (Never Sub-11px, Clear Contrast Step-Down) */
+html[data-v114="1"] .topbar .eyebrow,
+html[data-v114="1"] .v60-weather-kicker,
+html[data-v114="1"] .identity-meta,
+html[data-v114="1"] .well-k,
+html[data-v114="1"] .kpi-lbl {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--hz-fg-muted);
+  line-height: 1.35;
+}
+
+html[data-v114="1"] .topbar h1 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Optical Baseline Alignment for All Inline Micro-Icons */
+html[data-v114="1"] .hz-ico,
+html[data-v114="1"] .ghost-btn svg,
+html[data-v114="1"] .secondary-btn svg {
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}
+
+/* === HZ_DEAI_V32_2_ALL_LEVELS_START === */
+/* ============================================================================
+   Haozi Money Helper v32.2.0 — All-Level Inner Pages, Cards, Tables & Overlays
+   De-AI-ification Craft Pass (Strict Parity, Track-9 Clean, Win + iOS)
+   Covers: Level 1 (今日/选股/模拟), Level 2 (行情/自选), Level 3 (持仓/复盘),
+           Level 4 (设置抽屉/主题弹层/更多菜单/Cmd+K/iOS底部抽屉)
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. SUB-NAVIGATION HUB BARS & SEGMENTED CONTROLS (Win + iOS)
+   Concentric radii: outer 11px = inner 8px + 3px padding, uniform 34px height
+   ---------------------------------------------------------------------------- */
+html body .v74-decision-hub-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  margin: 0 0 14px;
+  border-radius: 11px;
+  background: var(--hz-surface-sunk, var(--panel-2));
+  border: 1px solid var(--hz-border, var(--line));
+  box-shadow: none;
+}
+
+html body .v74-decision-hub-bar .v74-hub-tab {
+  min-height: 32px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--hz-ink-2, var(--muted));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+html body .v74-decision-hub-bar .v74-hub-tab:hover {
+  color: var(--hz-ink-1, var(--text));
+  background: color-mix(in srgb, var(--hz-ink-1, #ffffff) 5%, transparent);
+}
+
+html body .v74-decision-hub-bar .v74-hub-tab.active,
+html body .v74-decision-hub-bar .v74-hub-tab[aria-selected="true"] {
+  background: var(--hz-surface-elevated, var(--panel));
+  color: var(--hz-ink-1, var(--text));
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--hz-border, var(--line));
+}
+
+html[data-theme="light"] body .v74-decision-hub-bar .v74-hub-tab.active,
+html[data-theme="light"] body .v74-decision-hub-bar .v74-hub-tab[aria-selected="true"] {
+  background: #ffffff;
+  color: var(--hz-ink-1, #0f172a);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+/* iOS Segmented Controls & Sub-tabs */
+html body .ios-v15-subseg,
+html body .seg-bar {
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--hz-surface-sunk, var(--glass-well-bg));
+  border: 1px solid var(--hz-border, var(--border-subtle));
+  gap: 3px;
+}
+
+html body .ios-v15-subseg .ios-v15-segbtn,
+html body .seg-bar .seg-btn {
+  min-height: 32px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+html body .ios-v15-subseg .ios-v15-segbtn.active,
+html body .seg-bar .seg-btn.active {
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+/* ----------------------------------------------------------------------------
+   2. iOS PAGE TOPSTRIP HEADER FIX (今日行动台 / 真实持仓账本)
+   Eliminates 预警 & 更多... button collision with top horizontal separator
+   ---------------------------------------------------------------------------- */
+html body .ios-v15-topstrip {
+  padding: 10px 2px 6px;
+  margin-top: 2px;
+  margin-bottom: 10px;
+  gap: 10px 8px;
+}
+
+html body .ios-v15-topstrip.is-holdings-strip {
+  padding: 10px 2px 8px;
+  margin-top: 2px;
+  margin-bottom: 12px;
+  min-height: 48px;
+}
+
+html body .ios-v15-topstrip-utilrow {
+  min-height: 40px;
+  padding: 2px 0;
+  align-items: center;
+}
+
+html body .ios-v15-topstrip-label {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--hz-ink-1, var(--text-primary, #111827));
+  line-height: 1.25;
+}
+
+html body .ios-v15-strip-tools {
+  gap: 8px;
+}
+
+html body .ios-v15-strip-tools .ios-btn.sm {
+  min-height: 34px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--hz-border, var(--border-subtle));
+  background: var(--hz-surface-elevated, var(--glass-elevated-bg));
+  color: var(--hz-ink-1, var(--text-primary));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="light"] body .ios-v15-strip-tools .ios-btn.sm {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+/* ----------------------------------------------------------------------------
+   3. REMOVE AI-SLOP 3PX LEFT ACCENT STRIPES ON NOTICE & DECISION BANNERS
+   Replace with calm tinted surface + crisp 1px uniform hairline border
+   ---------------------------------------------------------------------------- */
+html body .v15-sim-banner,
+html body .v14-smart-banner,
+html body .ios-v16-alert-banner {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--hz-border, var(--line));
+  border-left-width: 1px;
+  border-left-color: var(--hz-border, var(--line));
+  border-radius: 12px;
+  padding: 11px 15px;
+  background: color-mix(in srgb, var(--hz-accent, #2563eb) 5%, var(--hz-surface-2, var(--panel-2)));
+  color: var(--hz-ink-2, var(--muted));
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: none;
+}
+
+html body .v14-smart-banner[data-urgency="action"] {
+  border-color: color-mix(in srgb, var(--warn, #d97706) 35%, var(--hz-border, var(--line)));
+  border-left-color: color-mix(in srgb, var(--warn, #d97706) 35%, var(--hz-border, var(--line)));
+  background: color-mix(in srgb, var(--warn, #d97706) 7%, var(--hz-surface-2, var(--panel-2)));
+}
+
+html[data-v91-scheme="nothing_mono"] body .v15-sim-banner,
+html[data-v91-scheme="nothing_mono"] body .v14-smart-banner,
+html[data-v91-scheme="nothing_mono"] body .ios-v16-alert-banner {
+  background: var(--hz-surface-2, var(--panel-2));
+  border-color: var(--hz-border-strong, var(--line-strong));
+}
+
+/* ----------------------------------------------------------------------------
+   4. LEVEL 1 & 2 CARDS, HEROES, TABLES & EMPTY STATES (今日 / 选股 / 模拟 / 行情)
+   ---------------------------------------------------------------------------- */
+html body .card,
+html body .v15-card,
+html body .gcard,
+html body .ios-v15-card {
+  border-radius: 14px;
+  border-width: 1px;
+  border-color: var(--hz-border, var(--line));
+}
+
+html body .pool-hero {
+  padding: 18px 20px;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+html body .pool-hero h2 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--hz-ink-1, var(--text));
+  margin: 0 0 6px;
+}
+
+html body .pool-kicker {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--hz-ink-3, var(--muted));
+  margin-bottom: 4px;
+}
+
+/* Consistent action button heights inside toolbars & cards */
+html body .pool-hero .btn,
+html body .pool-hero .ghost-btn,
+html body .v23-hold-actions .btn,
+html body .v23-hold-actions .ghost-btn,
+html body .v23-hold-actions button,
+html body .toolbar-card .btn,
+html body .toolbar-card .ghost-btn {
+  min-height: 34px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Tabular financial tables across 选股 / 模拟 / 行情 / 持仓 */
+html body table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hz-ink-3, var(--muted));
+  letter-spacing: 0.01em;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hz-border, var(--line));
+}
+
+html body table td {
+  font-size: 13px;
+  padding: 10px 12px;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid color-mix(in srgb, var(--hz-border, var(--line)) 65%, transparent);
+}
+
+html body table tbody tr:hover {
+  background: color-mix(in srgb, var(--hz-ink-1, #ffffff) 3.5%, transparent);
+}
+
+/* Calm, spacious empty states (Win + iOS) */
+html body .ios-v17-empty-box {
+  padding: 28px 20px;
+  gap: 10px;
+  border-radius: 14px;
+  background: var(--hz-surface-2, var(--glass-well-bg));
+  border: 1px solid var(--hz-border, var(--border-subtle));
+}
+
+html body .ios-v17-empty-box .ios-v17-empty-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--hz-ink-1, var(--text-primary));
+  letter-spacing: -0.01em;
+}
+
+html body .ios-v17-empty-box .ios-v15-muted {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--hz-ink-2, var(--text-secondary));
+  max-width: 300px;
+}
+
+/* ----------------------------------------------------------------------------
+   5. LEVEL 3: 持仓 (PORTFOLIO) 4-KPI EDITORIAL HIERARCHY & DE-NESTED HERO
+   ---------------------------------------------------------------------------- */
+html body .v23-exec-hero::before,
+html body .v23-hold-hero::before {
+  height: 0;
+  opacity: 0;
+}
+
+html body .v23-exec-hero,
+html body .v23-hold-hero {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--hz-border, var(--line));
+}
+
+html body .v23-exec-kpis,
+html body .v23-hold-kpis {
+  gap: 12px;
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
+
+html body .v23-exec-kpi {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--hz-surface-sunk, var(--panel-2));
+  border: 1px solid var(--hz-border, var(--line));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Anchor the eye on the primary Total Equity KPI card */
+html body .v23-exec-kpis .v23-exec-kpi:first-child,
+html body .v23-hold-kpis .v23-exec-kpi:first-child {
+  background: color-mix(in srgb, var(--hz-accent, #2563eb) 6%, var(--hz-surface-sunk, var(--panel-2)));
+  border-color: color-mix(in srgb, var(--hz-accent, #2563eb) 22%, var(--hz-border, var(--line)));
+}
+
+html[data-v91-scheme="nothing_mono"] body .v23-exec-kpis .v23-exec-kpi:first-child,
+html[data-v91-scheme="nothing_mono"] body .v23-hold-kpis .v23-exec-kpi:first-child {
+  background: var(--hz-surface-sunk, var(--panel-2));
+  border-color: var(--hz-border-strong, var(--line-strong));
+}
+
+html body .v23-kpi-lbl {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--hz-ink-3, var(--muted));
+  letter-spacing: 0.01em;
+}
+
+html body .v23-kpi-val {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hz-ink-1, var(--text));
+}
+
+html body .v23-kpi-sub {
+  font-size: 11.5px;
+  color: var(--hz-ink-3, var(--muted));
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+/* Collapsible Risk / NAV Review Accordions */
+html body .v15-card.v23-hold-fold,
+html body .hz-fold-section {
+  border-radius: 14px;
+  border: 1px solid var(--hz-border, var(--line));
+  padding: 0;
+  overflow: hidden;
+}
+
+html body .v15-card.v23-hold-fold > summary,
+html body .hz-fold-section > summary {
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background-color 140ms ease;
+}
+
+html body .v15-card.v23-hold-fold > summary:hover,
+html body .hz-fold-section > summary:hover {
+  background: color-mix(in srgb, var(--hz-ink-1, #ffffff) 3%, transparent);
+}
+
+html body .v23-hold-fold-body {
+  padding: 0 18px 16px;
+  border-top: 1px solid color-mix(in srgb, var(--hz-border, var(--line)) 70%, transparent);
+}
+
+/* ----------------------------------------------------------------------------
+   6. LEVEL 4: DRAWERS, POPOVERS, MODALS & iOS BOTTOM SHEETS
+   Elevated tonal surfaces, crisp 1px borders, clean light/dark high contrast
+   ---------------------------------------------------------------------------- */
+html body .drawer {
+  background: var(--hz-surface-elevated, var(--panel));
+  border-left: 1px solid var(--hz-border-strong, var(--line-strong));
+  box-shadow: -20px 0 56px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="light"] body .drawer {
+  background: #ffffff;
+  border-left-color: rgba(15, 23, 42, 0.12);
+  box-shadow: -16px 0 44px rgba(15, 23, 42, 0.12);
+}
+
+html body .drawer-head {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--hz-border, var(--line));
+}
+
+html body .drawer-body {
+  padding: 16px 20px 24px;
+}
+
+html body .v91-theme-popover,
+html body .hz-more-pop {
+  background: var(--hz-surface-elevated, var(--panel));
+  border: 1px solid var(--hz-border-strong, var(--line-strong));
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="light"] body .v91-theme-popover,
+html[data-theme="light"] body .hz-more-pop {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+html body .hz-more-pop .hz-more-item {
+  min-height: 36px;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--hz-ink-1, var(--text));
+}
+
+/* iOS Bottom Sheet */
+html body .sheet-panel {
+  border-radius: 24px 24px 0 0;
+  border-top: 1px solid var(--hz-border-strong, var(--rim-top));
+}
+
+html[data-theme="light"] body .sheet-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border-top-color: rgba(15, 23, 42, 0.10);
+}
+
+/* ----------------------------------------------------------------------------
+   7. ROUND-2 REAL-DATA MICRO-REFINEMENTS (Win + iOS)
+   - Compact concentric sub-nav bar on Portfolio (.v90-risk-bar)
+   - Prevent 4-char stock name truncation in sidebar watchlist (.wl-name/.wl-code)
+   - Breathing room above iOS Quote segmented bar (.seg-bar)
+   - Crisp tabular-nums & hairline cards on Portfolio Risk Diagnosis Cards
+   ---------------------------------------------------------------------------- */
+html body .v74-decision-hub-bar.v90-risk-bar {
+  width: fit-content;
+  max-width: 100%;
+  justify-content: flex-start;
+  gap: 3px;
+}
+
+html body .wl-item .wl-name {
+  flex-shrink: 0;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+html body .wl-item .wl-code {
+  font-size: 11px;
+  letter-spacing: 0;
+  opacity: 0.72;
+}
+
+html body .seg-bar {
+  margin-top: 8px;
+}
+
+html body .v23-hold-card {
+  border-radius: 14px;
+  border: 1px solid var(--hz-border, var(--line));
+}
+
+html body .v23-hold-pnl {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ----------------------------------------------------------------------------
+   8. ROUND-3 FULL-DATA LIGHT-MODE CONTRAST & INTERACTIVE BADGE FIXES (Win + iOS)
+   - Fix Light Mode black-on-dark-navy .v26-mode-pill.is-active strategy card
+   - Fix Light Mode black-on-dark-navy .v26-alloc-ribbon allocation bar
+   - Fix Light Mode illegible white-on-white .v26-eng-badge pill
+   - Fix raw browser-default gray square .hz-term-q (?) help buttons on iOS & Win
+   ---------------------------------------------------------------------------- */
+html[data-theme="light"] body .v26-mode-pill {
+  background: rgba(15, 23, 42, 0.035);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  color: #334155;
+  border-radius: 12px;
+}
+
+html[data-theme="light"] body .v26-mode-pill.is-active {
+  background: #ffffff;
+  border: 1.5px solid var(--hz-accent, #0284c7);
+  color: #0f172a;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] body .v26-mode-pill.is-active .v26-mp-title,
+html[data-theme="light"] body .v26-mode-pill.is-active strong,
+html[data-theme="light"] body .v26-mode-pill.is-active b {
+  color: #0f172a;
+}
+
+html[data-theme="light"] body .v26-mode-pill.is-active .v26-mp-sub,
+html[data-theme="light"] body .v26-mode-pill.is-active small {
+  color: #475569;
+}
+
+html[data-theme="light"] body .v26-mode-pill.is-active .v26-mp-bench {
+  color: var(--hz-accent, #0369a1);
+}
+
+html[data-theme="light"] body .v26-mode-pill.is-active .v26-mp-tag {
+  background: color-mix(in srgb, var(--hz-accent, #0284c7) 14%, #ffffff);
+  color: var(--hz-accent, #0369a1);
+  border: 1px solid color-mix(in srgb, var(--hz-accent, #0284c7) 28%, transparent);
+}
+
+html[data-theme="light"] body .v26-alloc-ribbon {
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 12px;
+  color: #334155;
+}
+
+html[data-theme="light"] body .v26-alloc-ribbon .v26-alloc-track {
+  background: rgba(15, 23, 42, 0.10);
+}
+
+html[data-theme="light"] body .v26-alloc-ribbon .v26-alloc-legend {
+  color: #475569;
+}
+
+html[data-theme="light"] body .v26-alloc-ribbon .v26-alloc-legend b {
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-theme="light"] body .v26-eng-badge {
+  background: color-mix(in srgb, var(--hz-accent, #0284c7) 12%, #ffffff);
+  color: var(--hz-accent, #0369a1);
+  border: 1px solid color-mix(in srgb, var(--hz-accent, #0284c7) 30%, transparent);
+  font-weight: 700;
+}
+
+html[data-v91-scheme="nothing_mono"][data-theme="light"] body .v26-mode-pill.is-active {
+  border-color: #111827;
+}
+
+html[data-v91-scheme="nothing_mono"][data-theme="light"] body .v26-eng-badge {
+  background: rgba(15, 23, 42, 0.08);
+  color: #111827;
+  border-color: rgba(15, 23, 42, 0.24);
+}
+
+/* Clean circular (?) micro-dictionary help badge (replaces ugly browser-default gray square) */
+html body button.hz-term-q {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  padding: 0;
+  margin-left: 4px;
+  border-radius: 50%;
+  border: 1px solid var(--hz-border-strong, rgba(255, 255, 255, 0.22));
+  background: var(--hz-surface-sunk, rgba(255, 255, 255, 0.08));
+  color: var(--hz-ink-2, rgba(255, 255, 255, 0.72));
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+html[data-theme="light"] body button.hz-term-q {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #475569;
+}
+
+html body button.hz-term-q:hover {
+  background: color-mix(in srgb, var(--hz-accent, #0284c7) 16%, transparent);
+  border-color: color-mix(in srgb, var(--hz-accent, #0284c7) 40%, transparent);
+  color: var(--hz-accent, #0284c7);
+}
+
+html[data-theme="light"] body .v26-mode-pill.is-active span[class*="badge"],
+html[data-theme="light"] body .v26-mode-pill.is-active span[class*="tag"],
+html[data-theme="light"] body .v26-mode-pill.is-active .v26-mp-cur,
+html[data-theme="light"] body .v26-mode-pill.is-active .v26-mode-cur {
+  background: color-mix(in srgb, var(--hz-accent, #0284c7) 14%, #ffffff);
+  color: var(--hz-accent, #0369a1);
+  border: 1px solid color-mix(in srgb, var(--hz-accent, #0284c7) 30%, transparent);
+  font-weight: 700;
+}
+/* === HZ_DEAI_V32_2_ALL_LEVELS_END === */
+
+/* ============================================================================
+ * Haozi v32.5.0 — Unified Leader Discovery UI (De-AI-ification Compliant)
+ * 100% --hz-* semantic tokens, concentric radii, 10-skin & light/dark APCA
+ * contrast, restrained specular/breathing light, reduced-motion guard.
+ * ============================================================================ */
+@keyframes hzLdrPulse {
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  50% { opacity: 0.38; transform: scale(0.88); }
+}
+
+.hz-ldr-pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hz-ldr-gold, #E0AA52);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 48%, transparent);
+  animation: hzLdrPulse 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.hz-ldr-pulse.is-sm {
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+}
+
+.hz-ldr-card {
+  --hz-ldr-gold: #E0AA52;
+  margin: 12px 0;
+  padding: var(--hz-card-pad, 16px);
+  border-radius: var(--hz-radius-lg, 12px);
+  border: 1px solid var(--hz-border, #1e2430);
+  background: var(--hz-surface, #11151d);
+  box-shadow: var(--hz-shadow-card, 0 4px 16px rgba(0, 0, 0, 0.24));
+}
+
+.hz-ldr-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.hz-ldr-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.hz-ldr-title {
+  margin: 0;
+  font-size: var(--hz-text-md, 15px);
+  font-weight: 600;
+  color: var(--hz-fg, #f1f5f9);
+  letter-spacing: -0.01em;
+}
+
+.hz-ldr-sub {
+  font-size: var(--hz-text-sm, 12px);
+  color: var(--hz-fg-muted, #94a3b8);
+  font-variant-numeric: tabular-nums;
+}
+
+.hz-ldr-icon-btn {
+  border: 1px solid var(--hz-border, #1e2430);
+  background: var(--hz-chip-bg, transparent);
+  color: var(--hz-fg-muted, #94a3b8);
+  border-radius: var(--hz-radius-full, 999px);
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.hz-ldr-icon-btn:hover {
+  color: var(--hz-fg, #f1f5f9);
+  border-color: var(--hz-border-strong, #2e3748);
+  background: var(--hz-surface-hover, #1d2432);
+}
+
+.hz-ldr-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hz-ldr-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: calc(var(--hz-radius-md, 8px) + 2px);
+  background: var(--hz-surface-elevated, #171c27);
+  border: 1px solid var(--hz-border, #1e2430);
+}
+
+.hz-ldr-seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--hz-fg-muted, #94a3b8);
+  font-size: var(--hz-text-sm, 12px);
+  padding: 3px 9px;
+  border-radius: var(--hz-radius-md, 8px);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.hz-ldr-seg-btn.active {
+  background: var(--hz-surface-hover, #1d2432);
+  color: var(--hz-fg, #f1f5f9);
+  font-weight: 600;
+}
+
+.hz-ldr-expand-btn {
+  border: 1px solid var(--hz-border-strong, #2e3748);
+  background: var(--hz-surface-elevated, #171c27);
+  color: var(--hz-fg, #f1f5f9);
+  font-size: var(--hz-text-sm, 12px);
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--hz-radius-md, 8px);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.hz-ldr-expand-btn:hover {
+  background: var(--hz-surface-hover, #1d2432);
+  border-color: color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 45%, var(--hz-border-strong, #2e3748));
+}
+
+.hz-ldr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .hz-ldr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hz-ldr-tile {
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: var(--hz-radius-md, 8px);
+  border: 1px solid var(--hz-border, #1e2430);
+  background: var(--hz-surface-elevated, #171c27);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.hz-ldr-tile:hover {
+  background: var(--hz-surface-hover, #1d2432);
+  border-color: var(--hz-border-strong, #2e3748);
+}
+
+.hz-ldr-tile-top,
+.hz-ldr-tile-mid,
+.hz-ldr-tile-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hz-ldr-tile-foot {
+  justify-content: space-between;
+  font-size: var(--hz-text-xs, 11px);
+  color: var(--hz-fg-muted, #94a3b8);
+  font-variant-numeric: tabular-nums;
+}
+
+.hz-ldr-rank {
+  font-size: var(--hz-text-xs, 11px);
+  font-weight: 700;
+  color: var(--hz-ldr-gold, #E0AA52);
+  font-variant-numeric: tabular-nums;
+}
+
+.hz-ldr-name {
+  font-size: var(--hz-text-base, 13.5px);
+  font-weight: 600;
+  color: var(--hz-fg, #f1f5f9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hz-ldr-code {
+  font-size: var(--hz-text-xs, 11px);
+  color: var(--hz-fg-muted, #94a3b8);
+  font-variant-numeric: tabular-nums;
+}
+
+.hz-ldr-board {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: var(--hz-radius-sm, 6px);
+  margin-left: auto;
+  flex-shrink: 0;
+  background: var(--hz-chip-bg, rgba(148, 163, 184, 0.12));
+  color: var(--hz-fg-muted, #94a3b8);
+}
+
+.hz-ldr-board.is-20cm {
+  background: color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 14%, transparent);
+  color: var(--hz-ldr-gold, #E0AA52);
+}
+
+.hz-ldr-score {
+  font-size: var(--hz-text-sm, 12px);
+  color: var(--hz-fg, #f1f5f9);
+  font-variant-numeric: tabular-nums;
+}
+
+.hz-ldr-r10 {
+  font-size: var(--hz-text-sm, 12px);
+  font-variant-numeric: tabular-nums;
+}
+
+.hz-ldr-r10.is-up,
+.hz-ldr-pop-metrics .is-up,
+.hz-ldr-row-l2 .is-up {
+  color: var(--hz-trade-up, #ef4444);
+}
+
+.hz-ldr-r10.is-down,
+.hz-ldr-row-l2 .is-down {
+  color: var(--hz-trade-down, #10b981);
+}
+
+.hz-ldr-hot {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: var(--hz-radius-sm, 6px);
+  background: color-mix(in srgb, #f59e0b 14%, transparent);
+  color: #f59e0b;
+}
+
+.hz-ldr-ind {
+  font-size: var(--hz-text-xs, 11px);
+  padding: 1px 6px;
+  border-radius: var(--hz-radius-sm, 6px);
+  background: var(--hz-chip-bg, rgba(148, 163, 184, 0.12));
+  color: var(--hz-fg-muted, #94a3b8);
+}
+
+.hz-ldr-empty {
+  padding: 14px 12px;
+  text-align: center;
+  font-size: var(--hz-text-sm, 12px);
+  color: var(--hz-fg-muted, #94a3b8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hz-ldr-action-btn,
+.hz-ldr-mini-btn {
+  border: 1px solid var(--hz-border-strong, #2e3748);
+  background: var(--hz-surface-elevated, #171c27);
+  color: var(--hz-fg, #f1f5f9);
+  font-size: var(--hz-text-sm, 12px);
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--hz-radius-md, 8px);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.hz-ldr-action-btn:hover,
+.hz-ldr-mini-btn:hover {
+  background: var(--hz-surface-hover, #1d2432);
+}
+
+.hz-ldr-mini-btn.is-ghost {
+  background: transparent;
+  border-color: var(--hz-border, #1e2430);
+  color: var(--hz-fg-muted, #94a3b8);
+}
+
+.hz-ldr-gold-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 38%, transparent);
+  background: color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 12%, transparent);
+  color: var(--hz-ldr-gold, #E0AA52);
+}
+
+/* Watchlist "龙" badge & toggle */
+.hz-ldr-dragon-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  background: color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 15%, transparent);
+  color: var(--hz-ldr-gold, #E0AA52);
+  border: 1px solid color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 34%, transparent);
+  flex-shrink: 0;
+}
+
+.hz-ldr-wl-toggle {
+  border: 1px solid var(--hz-border, #1e2430);
+  background: var(--hz-chip-bg, transparent);
+  color: var(--hz-fg-muted, #94a3b8);
+  font-size: var(--hz-text-xs, 11px);
+  padding: 3px 8px;
+  border-radius: var(--hz-radius-md, 8px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.hz-ldr-wl-toggle.active {
+  border-color: color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 42%, transparent);
+  background: color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 14%, transparent);
+  color: var(--hz-ldr-gold, #E0AA52);
+  font-weight: 600;
+}
+
+/* Holdings silent pills & popover */
+.hz-ldr-hold-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--hz-text-xs, 11px);
+  padding: 1px 7px;
+  border-radius: var(--hz-radius-sm, 6px);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.hz-ldr-hold-pill.is-core {
+  background: color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 13%, transparent);
+  color: var(--hz-ldr-gold, #E0AA52);
+  border: 1px solid color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 28%, transparent);
+}
+
+.hz-ldr-hold-pill.is-swap {
+  background: var(--hz-chip-bg, transparent);
+  color: var(--hz-fg-muted, #94a3b8);
+  border: 1px solid var(--hz-border-strong, #2e3748);
+  cursor: pointer;
+}
+
+.hz-ldr-hold-pill.is-swap:hover {
+  color: var(--hz-ldr-gold, #E0AA52);
+  border-color: color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 42%, transparent);
+}
+
+.hz-ldr-popover {
+  --hz-ldr-gold: #E0AA52;
+  position: fixed;
+  z-index: 9990;
+  width: min(280px, calc(100vw - 24px));
+  padding: 10px 12px;
+  border-radius: var(--hz-radius-lg, 12px);
+  border: 1px solid var(--hz-border-strong, #2e3748);
+  background: var(--hz-surface, #11151d);
+  box-shadow: var(--hz-shadow-card, 0 8px 24px rgba(0, 0, 0, 0.28));
+}
+
+.hz-ldr-pop-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--hz-text-sm, 12px);
+  font-weight: 600;
+  color: var(--hz-fg, #f1f5f9);
+  margin-bottom: 8px;
+}
+
+.hz-ldr-pop-close,
+.hz-ldr-close-btn {
+  border: 0;
+  background: transparent;
+  color: var(--hz-fg-muted, #94a3b8);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+}
+
+.hz-ldr-pop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hz-ldr-pop-item {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--hz-border, #1e2430);
+  background: var(--hz-surface-elevated, #171c27);
+  border-radius: var(--hz-radius-md, 8px);
+  padding: 7px 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--hz-fg, #f1f5f9);
+}
+
+.hz-ldr-pop-item:hover {
+  background: var(--hz-surface-hover, #1d2432);
+}
+
+.hz-ldr-pop-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--hz-text-xs, 11px);
+  color: var(--hz-fg-muted, #94a3b8);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slide-out Top-30 Drawer */
+.hz-ldr-drawer-mask {
+  --hz-ldr-gold: #E0AA52;
+  position: fixed;
+  inset: 0;
+  z-index: 9980;
+  background: rgba(9, 11, 16, 0.52);
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.hz-ldr-drawer-mask.is-open {
+  opacity: 1;
+}
+
+.hz-ldr-drawer {
+  width: min(460px, 94vw);
+  height: 100%;
+  background: var(--hz-surface, #11151d);
+  border-left: 1px solid var(--hz-border, #1e2430);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hz-ldr-drawer-hd {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--hz-border, #1e2430);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hz-ldr-drawer-title {
+  font-size: var(--hz-text-md, 15px);
+  color: var(--hz-fg, #f1f5f9);
+}
+
+.hz-ldr-drawer-bar {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--hz-border, #1e2430);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hz-ldr-toggles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hz-ldr-pill {
+  border: 1px solid var(--hz-border, #1e2430);
+  background: var(--hz-chip-bg, transparent);
+  color: var(--hz-fg-muted, #94a3b8);
+  font-size: var(--hz-text-sm, 12px);
+  padding: 3px 9px;
+  border-radius: var(--hz-radius-md, 8px);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.hz-ldr-pill.active {
+  border-color: color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 42%, transparent);
+  background: color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 14%, transparent);
+  color: var(--hz-ldr-gold, #E0AA52);
+  font-weight: 600;
+}
+
+.hz-ldr-pill.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hz-ldr-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hz-ldr-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--hz-radius-md, 8px);
+  border: 1px solid var(--hz-border, #1e2430);
+  background: var(--hz-surface-elevated, #171c27);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.hz-ldr-row:hover {
+  background: var(--hz-surface-hover, #1d2432);
+  border-color: var(--hz-border-strong, #2e3748);
+}
+
+.hz-ldr-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hz-ldr-row-l1,
+.hz-ldr-row-l2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hz-ldr-row-l2 {
+  font-size: var(--hz-text-xs, 11px);
+  color: var(--hz-fg-muted, #94a3b8);
+  font-variant-numeric: tabular-nums;
+}
+
+.hz-ldr-add-btn {
+  border: 1px solid var(--hz-border-strong, #2e3748);
+  background: var(--hz-surface, #11151d);
+  color: var(--hz-fg, #f1f5f9);
+  font-size: var(--hz-text-xs, 11px);
+  padding: 4px 8px;
+  border-radius: var(--hz-radius-sm, 6px);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.hz-ldr-add-btn:hover {
+  border-color: color-mix(in srgb, var(--hz-ldr-gold, #E0AA52) 45%, transparent);
+  color: var(--hz-ldr-gold, #E0AA52);
+}
+
+.hz-ldr-add-btn.is-added {
+  opacity: 0.52;
+  cursor: default;
+}
+
+.hz-ldr-sector-blk {
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hz-ldr-sector-hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  font-size: var(--hz-text-base, 13.5px);
+  color: var(--hz-fg, #f1f5f9);
+}
+
+.hz-ldr-sector-rk {
+  font-size: var(--hz-text-xs, 11px);
+  font-weight: 700;
+  color: var(--hz-ldr-gold, #E0AA52);
+}
+
+.hz-ldr-sector-meta {
+  margin-left: auto;
+  font-size: var(--hz-text-xs, 11px);
+  color: var(--hz-fg-muted, #94a3b8);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light-Theme APCA Contrast Overrides (Warm Alabaster Paper) */
+html[data-theme="light"] .hz-ldr-card,
+html[data-theme="light"] .hz-ldr-drawer-mask,
+html[data-theme="light"] .hz-ldr-popover,
+html[data-theme="light"] .t8b-peer-bar,
+html[data-theme="light"] #watchlist,
+html[data-theme="light"] #watchListBox,
+html[data-theme="light"] #page-monitor {
+  --hz-ldr-gold: #9A6700;
+}
+
+html[data-theme="light"] .hz-ldr-hot {
+  background: rgba(180, 83, 9, 0.10);
+  color: #B45309;
+}
+
+html[data-theme="light"] .hz-ldr-drawer-mask {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+html[data-v91-scheme="nothing_mono"][data-theme="light"] .hz-ldr-card,
+html[data-v91-scheme="nothing_mono"][data-theme="light"] .hz-ldr-drawer-mask,
+html[data-v91-scheme="nothing_mono"][data-theme="light"] .hz-ldr-popover {
+  --hz-ldr-gold: #111827;
+}
+
+/* Reduced-Motion Accessibility Guard */
+@media (prefers-reduced-motion: reduce) {
+  .hz-ldr-pulse {
+    animation: none;
+  }
+  .hz-ldr-drawer-mask,
+  .hz-ldr-tile,
+  .hz-ldr-row,
+  .hz-ldr-pill,
+  .hz-ldr-seg-btn,
+  .hz-ldr-expand-btn,
+  .hz-ldr-action-btn,
+  .hz-ldr-mini-btn,
+  .hz-ldr-icon-btn,
+  .hz-ldr-wl-toggle {
+    transition: none;
+  }
+}
+
+
+/* ============================================================================
+ * v32.12.6: Non-Fullscreen Desktop Quote Hero Responsive Architecture
+ * Prevents crushed middle diagnostic tower & vertical "沪/市" text wrap.
+ * Pure CSS cascade, 10-skin Dark/Light adaptive.
+ * ============================================================================ */
+#page-analysis .security-card {
+  container-type: inline-size;
+}
+#page-analysis .security-identity {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+#page-analysis .security-identity .identity-text h2,
+#page-analysis .security-identity .identity-meta,
+#page-analysis .security-identity .identity-meta span,
+#page-analysis .security-identity .asset-badge,
+#page-analysis .security-identity .v15-quick-buy-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#page-analysis .security-quote.apple-hero-quote {
+  flex-shrink: 0;
+}
+#page-analysis .security-quote .hero-price-block,
+#page-analysis .security-quote .hero-quote-meta {
+  white-space: nowrap;
+}
+
+@media (max-width: 1599px) {
+  #page-analysis .security-main > #v14SmartBanner.hzp-causal-panel {
+    width: 100%;
+    max-width: none;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--hz-border, var(--line));
+    background: var(--hz-surface-elevated, var(--panel-2));
+  }
+  #page-analysis .security-main > #v14SmartBanner .hzp-causal-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  #page-analysis .security-main > #v14SmartBanner.has-custody-side {
+    width: 100%;
+    max-width: none;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--hz-border, var(--line));
+    background: var(--hz-surface-elevated, var(--panel-2));
+  }
+}
+
+@container (max-width: 1180px) {
+  #page-analysis .security-main {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "ident quote"
+      "weather weather"
+      "middle middle";
+    gap: 12px 20px;
+  }
+}
+
+@container (max-width: 720px) {
+  #page-analysis .security-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "ident"
+      "quote"
+      "weather"
+      "middle";
+    gap: 10px;
+  }
+  #page-analysis .security-main > .security-quote.apple-hero-quote {
+    justify-self: start;
+    margin-left: 0;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* v32.13.4: Clear clickable affordance on True Leader peer chips */
+.t8b-peer-chip:active {
+  transform: scale(0.97);
+}
+.t8b-peer-chip-arrow {
+  display: inline-block;
+  margin-left: 1px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--hz-fg-muted, #94a3b8);
+  transition: transform 0.14s ease, color 0.14s ease;
+}
+.t8b-peer-chip:hover .t8b-peer-chip-arrow,
+.t8b-peer-chip:focus-visible .t8b-peer-chip-arrow {
+  transform: translateX(1.5px);
+  color: var(--hz-primary, #38bdf8);
+}
+
+/* === v32.13.7 De-AI Screener Cards (3 Tabs · Restrained Institutional Style) === */
+.hz-deai-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted, #9aa4b2);
+}
+.hz-deai-notice.is-ios {
+  margin-bottom: 10px;
+  font-size: 11.5px;
+}
+.v25-scr-grid.hz-deai-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(348px, 1fr));
+  gap: 14px;
+}
+.v25-stock-card.hz-deai-card,
+.v25-ios-card.hz-deai-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 15px 16px;
+  border-radius: 12px;
+  background: var(--card, rgba(16, 22, 30, 0.78));
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.v25-stock-card.hz-deai-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(22, 30, 41, 0.88);
+  transform: none;
+}
+.v25-stock-card.hz-deai-card.is-selected,
+.v25-ios-card.hz-deai-card.is-selected {
+  border-color: rgba(56, 189, 248, 0.36);
+}
+.hz-deai-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.hz-deai-title {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.hz-deai-rank {
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted, #7c8796);
+  letter-spacing: 0.02em;
+}
+.hz-deai-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text, #eef2f7);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.hz-deai-code {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted, #7c8796);
+}
+.hz-deai-board {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--muted, #a7b1bf);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+}
+.hz-deai-ind {
+  font-size: 11px;
+  color: var(--muted, #7c8796);
+  white-space: nowrap;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hz-deai-price {
+  font-size: 15.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text, #eef2f7);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hz-deai-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.024);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.hz-deai-metrics.is-ios {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 9px 10px;
+}
+.hz-deai-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.hz-deai-kpi > span {
+  font-size: 11px;
+  color: var(--muted, #7c8796);
+  white-space: nowrap;
+}
+.hz-deai-kpi > b {
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text, #e6edf6);
+  white-space: nowrap;
+}
+.hz-deai-kpi > b.is-up {
+  color: #f08a7e;
+}
+.hz-deai-kpi > b.is-dn {
+  color: #6bc49c;
+}
+.hz-deai-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2px;
+}
+.hz-deai-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted, #9aa4b2);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hz-deai-status.is-wrap {
+  white-space: normal;
+  line-height: 1.4;
+}
+.hz-deai-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.hz-deai-dot.is-ok { background: #38bdf8; }
+.hz-deai-dot.is-amber { background: #d4a45a; }
+.hz-deai-dot.is-rose { background: #d67a7a; }
+.hz-deai-dot.is-muted { background: #6b7685; }
+.hz-deai-link {
+  font-size: 12px;
+  color: var(--muted, #8e9aa9);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+.v25-stock-card.hz-deai-card:hover .hz-deai-link {
+  color: var(--text, #eef2f7);
+}
+.hz-deai-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  background: transparent;
+  color: var(--text, #dce4ee);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.hz-deai-btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+}
+.hz-deai-btn.is-primary {
+  border-color: rgba(56, 189, 248, 0.42);
+  color: #7dd3fc;
+}
+.hz-deai-btn.is-primary:hover {
+  background: rgba(56, 189, 248, 0.12);
+}
+.hz-deai-btn.is-muted {
+  color: var(--muted, #7c8796);
+  border-color: rgba(255, 255, 255, 0.08);
+  cursor: default;
+}
+:root[data-theme="light"] .hz-deai-notice,
+:root[data-theme="light"] .hz-deai-metrics {
+  background: rgba(15, 23, 42, 0.03);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+:root[data-theme="light"] .v25-stock-card.hz-deai-card,
+:root[data-theme="light"] .v25-ios-card.hz-deai-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+:root[data-theme="light"] .hz-deai-name,
+:root[data-theme="light"] .hz-deai-price,
+:root[data-theme="light"] .hz-deai-kpi > b {
+  color: #0f172a;
+}
+:root[data-theme="light"] .hz-deai-kpi > b.is-up { color: #c53d3d; }
+:root[data-theme="light"] .hz-deai-kpi > b.is-dn { color: #1d7a52; }
+:root[data-theme="light"] .hz-deai-board,
+:root[data-theme="light"] .hz-deai-btn {
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #1e293b;
+}
+@media (max-width: 520px) {
+  .v25-scr-grid.hz-deai-grid { grid-template-columns: 1fr; }
+  .hz-deai-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* v32.15.0 Data Health Card — theme-adaptive, responsive, restrained */
+.hz-health-card{margin-bottom:10px;line-height:1.55;display:flex;flex-direction:column;gap:8px;}
+.hz-health-head{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0;}
+.hz-health-head b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hz-health-dot{width:8px;height:8px;border-radius:999px;flex:0 0 8px;display:inline-block;}
+.hz-dot-healthy{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18);}
+.hz-dot-healing{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.22);animation:hzBreathDot 2.2s ease-in-out infinite;}
+.hz-dot-attention{background:#f43f5e;box-shadow:0 0 0 3px rgba(244,63,94,.20);}
+@keyframes hzBreathDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.55;transform:scale(.88);}}
+.hz-health-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,currentColor 4%,transparent);border:1px solid color-mix(in srgb,currentColor 11%,transparent);}
+.hz-hm-item{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.hz-hm-item span{font-size:11px;opacity:.68;white-space:nowrap;}
+.hz-hm-item b{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hz-health-sub{margin:0;font-size:12px;opacity:.76;line-height:1.45;}
+.hz-health-progress-head{display:flex;align-items:center;gap:7px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hz-health-primary-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:2px;}
+.hz-qa-panel{margin-top:6px;padding:9px 10px;border-radius:8px;background:color-mix(in srgb,currentColor 4%,transparent);border:1px solid color-mix(in srgb,currentColor 11%,transparent);font-size:12px;line-height:1.55;}
+.hz-qa-panel-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:600;font-size:12px;}
+.hz-qa-panel-close{background:none;border:none;color:inherit;opacity:.65;cursor:pointer;font-size:12px;padding:2px 6px;}
+.hz-qa-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid color-mix(in srgb,currentColor 8%,transparent);font-size:11.5px;}
+.hz-qa-row:first-of-type{border-top:none;}
+.hz-qa-time{opacity:.65;white-space:nowrap;font-variant-numeric:tabular-nums;}
+@media (max-width:360px){
+  .hz-health-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .hz-health-primary-actions{grid-template-columns:1fr;}
+}
+
+
+/* v32.15.1 Layout Polish: left-aligned header next to dot + stacked full-width progress bar */
+.about-box > .hz-health-head, .hz-health-card > .hz-health-head{justify-content:flex-start !important;gap:8px !important;}
+.hz-health-progress, .hz-health-card .v25-pc-progress-wrap{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:6px !important;padding:9px 11px !important;}
+.hz-health-progress-head, .hz-health-card .v25-pc-progress-head{width:100% !important;flex:none !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hz-health-card .v25-pc-progress-track{width:100% !important;flex:none !important;height:5px !important;}

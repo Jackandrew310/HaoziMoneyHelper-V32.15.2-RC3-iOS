@@ -1,0 +1,11 @@
+{
+  "version": "32.15.2",
+  "build": 3522,
+  "codename": "trade-data-integrity-rc1",
+  "strategy_spec_version": "v32.14.0-ssot",
+  "strategy_spec_hash": "0a4a28800604bbcd",
+  "cache_epoch": "32.14.0-r1",
+  "contract_revision": 2,
+  "updated_at": "2026-12-30",
+  "release_status": "release_candidate"
+}

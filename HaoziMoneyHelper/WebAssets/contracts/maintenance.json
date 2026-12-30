@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "boundary": "localDeviceOnly",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/data/status",
+      "result": [
+        "domainStatus",
+        "availableBytes",
+        "lastVerifiedAt",
+        "currentJob",
+        "issues"
+      ],
+      "sideEffects": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/data/jobs",
+      "commands": [
+        "update",
+        "repair",
+        "rebuild",
+        "reclaim"
+      ],
+      "requires": [
+        "command",
+        "domainIds",
+        "deviceInstance",
+        "idempotencyKey",
+        "expectedRevision"
+      ],
+      "reclaimRequires": [
+        "previewId",
+        "protectionRevision",
+        "selection"
+      ],
+      "result": [
+        "jobId",
+        "status",
+        "phase",
+        "traceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/data/reclaim-preview",
+      "requires": [
+        "deviceInstance",
+        "domainIds",
+        "expectedRevision"
+      ],
+      "result": [
+        "previewId",
+        "bytesEstimated",
+        "exclusions",
+        "protectionRevision",
+        "expiresAt"
+      ],
+      "sideEffects": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/data/jobs/{jobId}",
+      "result": [
+        "status",
+        "phase",
+        "confirmedBlocks",
+        "items",
+        "remaining",
+        "errors",
+        "bytesActual",
+        "activeRevision"
+      ],
+      "sideEffects": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/data/jobs/{jobId}/cancel",
+      "requires": [
+        "expectedRevision",
+        "idempotencyKey"
+      ],
+      "result": [
+        "status",
+        "activeRevision"
+      ]
+    }
+  ],
+  "legacy": {
+    "/api/pool_cache/status": "read-only compatibility",
+    "/api/pool_cache/clear?mode=delta": "map request body mode=delta to update",
+    "/api/pool_cache/clear?mode=full": "do not delete; require explicit local preview or staged rebuild",
+    "/api/cache/predownload": "local update",
+    "/api/cache/reset_keep_watchlist": "retire; reject in cache domain",
+    "/api/pool_cache/gc": "run policy engine with fresh protection list; no raw delete"
+  },
+  "failures": {
+    "409": "revision mismatch, preview expired, concurrent writer or owner changed",
+    "422": "unknown object, permission scope or policy unsupported",
+    "507": "space insufficient; original version retained",
+    "403": "scope denied; never redirect maintenance to another device"
+  },
+  "strategySpecVersion": "v32.6.0-ssot",
+  "strategySpecHash": "4f0c98f754652026"
+}

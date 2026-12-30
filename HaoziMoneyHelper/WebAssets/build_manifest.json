@@ -1,0 +1,22 @@
+{
+  "version": "32.13.1",
+  "build": 3501,
+  "strategy_spec_version": "v32.6.0-ssot",
+  "strategy_spec_hash": "4f0c98f754652026",
+  "contract_revision": 2,
+  "persistence_backend_win": "kline_shards_32",
+  "persistence_backend_ios": "indexeddb_short_tx",
+  "updated_at": "2026-12-29T10:49:15+0000",
+  "phase": "Phase 2C (D11/D12/D14/D16/D17/D18)",
+  "checksums_sha256": {
+    "src_windows/core_data/history.py": "276babd71d1426b179d18b9df100955b06e7c3437df86621d4f177a52df56b81",
+    "src_windows/core_data/sync.py": "a539fe1d087803d5571cf0652bb7c64bce5a5efccdd4405cd84601d68f38f91e",
+    "src_windows/core_data/replay_view.py": "577de9ba91873f0840e50b29b28a0537786a6297ac255e4771d09d577d5f7bc2",
+    "src_windows/core_data/projection.py": "326e45f86feffafbd31f5a81a62e68ae361bfdd55010977ac1aba3983a1f34bf",
+    "src_windows/core_data/maintenance.py": "116236bcb139e68d856381c59b2fd843a24e8f2819976ed7e4c003f5d7053537",
+    "src_windows/core_data/observability.py": "07c3bed15f8881439b5aa9b8d081bf0560ecddd1760bfe026173e72f5c48dbb2",
+    "_internal/static/data/phase2c_storage_sync_ui.js": "3b25751173b7d1f348c0a8561a2142c30e7af28b80f57be097224595bf570715",
+    "_internal/static/data_storage_settings.html": "4b8cd549f21b296d14243d4e1734d74b01699bfa99ffb903648b8512fa94b3a5",
+    "浩子搞钱助手.exe": "e5be944e09e67138f729d9e830202aca7df4356080b8cd18193bc1d26bfedee8"
+  }
+}
